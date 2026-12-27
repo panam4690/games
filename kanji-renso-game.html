@@ -9,27 +9,26 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
   --border-radius-md: 8px;
   --border-radius-lg: 12px;
-  --bg: #EEE2C6;
+  --bg: #F2E8D0;
   --card-bg: #FFFDF7;
   --card-border: #A87D46;
   --card-shadow: #9C7440;
   --text-primary: #241505;
-  --text-secondary: #4A3620;
-  --text-muted: #7A5B36;
+  --text-secondary: #3B2A17;
+  --text-muted: #5F4426;
   --accent: #A82712;
-  --grid-color: rgba(150,105,50,0.22);
+  --grid-color: rgba(150,105,50,0.09);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   height: 100%;
+  overflow: hidden;
   overscroll-behavior: none;
 }
 body {
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text-primary);
-  min-height: 100vh;
-  min-height: 100dvh;
 }
 body::before {
   content: '';
@@ -55,11 +54,12 @@ body::before {
   z-index: 0;
   pointer-events: none;
 }
-#app { max-width: 480px; margin: 0 auto; padding: 1.25rem 1rem 3rem; position: relative; z-index: 1; }
+/* The page itself never scrolls; only #app does (document scrolling got stuck in the iPhone app) */
+#app { height: 100%; overflow-x: hidden; overflow-y: auto; touch-action: pinch-zoom; overscroll-behavior: contain; padding: 1.25rem max(1rem, calc(50% - 240px + 1rem)) 5rem; position: relative; z-index: 1; }
 .screen { display: none; }
 .screen.active { display: block; }
 h2 { font-size: 23px; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; }
-p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
 .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
 /* カード */
 .card {
@@ -91,26 +91,26 @@ button.primary {
   box-shadow: 2px 2px 0 #8C7355;
 }
 button.primary:hover { opacity: 0.85; }
-button:disabled { opacity: 0.35; cursor: not-allowed; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
 /* バッジ */
-.badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: var(--border-radius-md); font-weight: 500; }
+.badge { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: var(--border-radius-md); font-weight: 500; }
 .badge-info { background: #B8D8F0; color: #0F3A66; }
 .badge-warning { background: #F5DC8C; color: #5C3600; }
 .badge-danger { background: #F5C4B4; color: #6E1206; }
 .badge-neutral { background: #E4D3AC; color: #4A3620; border: 1px solid var(--card-border); }
 .badge-bot { background: #DCB8F0; color: #4A0E80; border: 1px solid #A855D6; }
 /* タイマーバー */
-.timer-bar-wrap { background: #E8DCC8; border-radius: 4px; height: 6px; overflow: hidden; margin: 0.75rem 0; }
-.timer-bar { height: 6px; background: var(--text-primary); transition: width 1s linear; border-radius: 4px; }
+.timer-bar-wrap { background: #D9C7A3; border-radius: 5px; height: 10px; overflow: hidden; margin: 0.75rem 0; }
+.timer-bar { height: 10px; background: var(--text-primary); transition: width 1s linear; border-radius: 4px; }
 .timer-bar.warning { background: #BA7517; }
 .timer-bar.danger { background: var(--accent); }
-.timer-num { font-size: 20px; font-weight: 500; color: var(--text-muted); }
+.timer-num { font-size: 20px; font-weight: 700; color: var(--text-primary); }
 /* プレイヤー行 */
 .player-row { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--card-border); gap: 10px; }
 .player-row:last-child { border-bottom: none; }
 .player-avatar { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 500; flex-shrink: 0; }
 .player-name-input { flex: 1; background: transparent; border: none; border-bottom: 1px solid var(--card-border); font-size: 14px; color: var(--text-primary); padding: 4px 6px; font-family: var(--font-sans); }
-.player-name-input::placeholder { color: var(--text-muted); opacity: 0.55; }
+.player-name-input::placeholder { color: var(--text-muted); opacity: 0.8; }
 .stepper-row { display: flex; align-items: center; justify-content: center; gap: 1.75rem; margin-bottom: 1rem; }
 .stepper-btn {
   width: 48px; height: 48px; border-radius: 50%;
@@ -123,7 +123,7 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
 .stepper-num { font-size: 32px; font-weight: 700; color: var(--text-primary); min-width: 44px; text-align: center; }
 .player-name-input:focus::placeholder { opacity: 0; }
 .player-name-input:focus { outline: none; border-bottom-color: var(--text-primary); }
-.error-msg { font-size: 12px; color: var(--accent); margin-top: 6px; min-height: 18px; text-align: center; }
+.error-msg { font-size: 13px; color: var(--accent); margin-top: 6px; min-height: 18px; text-align: center; }
 /* 漢字入力 */
 .kanji-input-field {
   width: 100%; font-size: 32px; text-align: center; padding: 14px;
@@ -132,29 +132,30 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
   font-family: var(--font-sans);
   box-shadow: inset 1px 1px 4px rgba(180,150,100,0.15);
 }
+.kanji-input-field::placeholder { font-size: 18px; color: var(--text-muted); opacity: 0.8; }
 .kanji-input-field.err { border-color: var(--accent); }
 .forbidden-chars { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
 /* ジャンルグリッド */
 .genre-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-bottom: 1rem; }
 .genre-btn {
-  padding: 9px 8px; font-size: 13px;
+  padding: 9px 8px; font-size: 15px; min-height: 44px;
   border-radius: var(--border-radius-md);
   border: 1.5px solid var(--card-border);
-  background: var(--card-bg); color: var(--text-muted);
+  background: var(--card-bg); color: var(--text-primary);
   cursor: pointer; text-align: center; transition: all 0.15s;
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
-.genre-btn .check-icon { font-size: 13px; opacity: 0; transition: opacity 0.15s; color: var(--accent); }
-.genre-btn.selected { background: #F0E8D8; border-color: var(--text-primary); color: var(--text-primary); font-weight: 500; box-shadow: 1px 1px 0 #8C7355; }
-.genre-btn.selected .check-icon { opacity: 1; }
+.genre-btn .check-icon { font-size: 14px; font-weight: 700; display: none; color: #F5C84C; }
+.genre-btn.selected { background: var(--text-primary); border-color: var(--text-primary); color: #FFFDF7; font-weight: 600; box-shadow: 1px 1px 0 #8C7355; }
+.genre-btn.selected .check-icon { display: inline; }
 .genre-btn:hover:not(.selected) { background: #FAF5EC; color: var(--text-primary); }
-.answerer-btn.selected { background: #F5DC8C; border-color: #8A5A00; color: #5C3600; box-shadow: 1px 1px 0 #8A5A00; }
+.answerer-btn.selected { background: #F5DC8C; border-color: #8A5A00; color: #4A2C00; box-shadow: 1px 1px 0 #8A5A00; }
 .answerer-btn.selected .check-icon { color: #8A5A00; }
 .answerer-btn:hover:not(.selected) { background: #FBEFC7; color: var(--text-primary); }
-.genre-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
-.genre-label-text { font-size: 13px; font-weight: 600; color: var(--text-primary); flex-shrink: 0; }
-.genre-header-btns { display: flex; gap: 6px; flex-shrink: 0; }
-.genre-header-btns button { font-size: 11px; padding: 4px 10px; }
+.group-btn { flex-direction: column; gap: 1px; padding: 9px 6px; }
+.group-btn.wide { grid-column: 1 / -1; }
+.group-name { font-size: 16px; font-weight: 700; display: flex; gap: 5px; align-items: center; }
+.group-about { font-size: 13px; font-weight: 400; }
 /* カバー（お題表示エリア） */
 .cover {
   background: #FAF5EC;
@@ -173,14 +174,14 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
 }
 .kanji-card.bot-card { border-color: #A855D6; background: #FAF5FF; box-shadow: 2px 2px 0 #A855D6; }
 .kanji-card .k-char { font-size: 48px; font-weight: 700; color: var(--text-primary); line-height: 1.1; margin-bottom: 4px; }
-.kanji-card .k-name { font-size: 12px; color: var(--text-muted); }
-.kanji-card .k-reason { font-size: 11px; color: #7C3AED; margin-top: 4px; font-style: italic; }
+.kanji-card .k-name { font-size: 13px; color: var(--text-muted); }
+.kanji-card .k-reason { font-size: 13px; color: #5B21B6; margin-top: 4px; }
 /* ルビ */
 .topic-ruby-wrap { display: inline-flex; flex-direction: column; align-items: center; }
-.topic-ruby-rt { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 2px; }
+.topic-ruby-rt { font-size: 13px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 2px; }
 .genre-badge-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
 /* ロールラベル */
-.role-label { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 6px; text-transform: uppercase; }
+.role-label { font-size: 13px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 6px; text-transform: uppercase; }
 /* hint-timer-row */
 .hint-timer-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 /* bot */
@@ -193,7 +194,7 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
 }
 .bot-result-kanji { font-size: 64px; font-weight: 700; color: var(--text-primary); line-height: 1; margin-bottom: 8px; }
 .bot-result-reason {
-  font-size: 13px; color: #6B3A20; margin-top: 6px; font-style: italic;
+  font-size: 13px; color: #6B3A20; margin-top: 6px; 
   background: rgba(192,49,26,0.07); border-radius: 8px; padding: 6px 12px; display: inline-block;
   border: 1px solid rgba(192,49,26,0.15);
 }
@@ -202,32 +203,9 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
 .bot-dot:nth-child(2) { animation-delay: 0.2s; }
 .bot-dot:nth-child(3) { animation-delay: 0.4s; }
 @keyframes botpulse { 0%,80%,100%{transform:scale(0.6);opacity:0.4} 40%{transform:scale(1);opacity:1} }
-/* ジャンルモーダル */
-#genre-card-wrapper { position: relative; }
-.modal-overlay {
-  display: none; position: absolute; inset: 0;
-  background: rgba(42,26,10,0.35);
-  z-index: 100; align-items: flex-start; justify-content: center;
-  border-radius: var(--border-radius-lg);
-}
-.modal-overlay.open { display: flex; }
-.modal-sheet {
-  background: var(--card-bg);
-  border-radius: var(--border-radius-lg);
-  width: 100%; max-height: 100%; overflow-y: auto;
-  padding: 1rem 1rem 1.25rem;
-  box-shadow: 4px 4px 0 var(--card-shadow);
-  border: 1.5px solid var(--card-border);
-}
-.modal-handle { width: 36px; height: 4px; background: var(--card-border); border-radius: 2px; margin: 0 auto 0.75rem; }
-.solo-genre-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
-.solo-genre-btn {
-  padding: 10px 8px; font-size: 13px; font-weight: 500;
-  border-radius: var(--border-radius-md); border: 1.5px solid var(--card-border);
-  background: #FAF5EC; color: var(--text-primary);
-  cursor: pointer; text-align: center; transition: all 0.15s;
-}
-.solo-genre-btn:hover { background: var(--text-primary); color: var(--bg); }
+.stick { position: sticky; bottom: calc(14px - 5rem); z-index: 2; }
+input[type=range] { accent-color: var(--accent); height: 32px; }
+button:focus-visible, input:focus-visible { outline: 3px solid #2F6FA8; outline-offset: 2px; }
 /* パスフォント */
 .pass-icon { font-size: 48px; margin-bottom: 12px; display: block; }
 /* 結果画面 */
@@ -289,10 +267,54 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
   0%,100% { filter: drop-shadow(0 0 4px rgba(184,19,15,0.6)); }
   50% { filter: drop-shadow(0 0 12px rgba(184,19,15,0.9)); }
 }
+/* 漢字カードをめくる */
+.flip { perspective: 700px; }
+.flip-in { position: relative; height: 100%; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; animation: cardFlip .55s cubic-bezier(.3,.9,.4,1) both; animation-delay: calc(.45s + var(--i) * .35s); }
+.flip-in .kanji-card { height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.flip-back {
+  position: absolute; inset: 0; transform: rotateY(180deg);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  border-radius: var(--border-radius-lg); border: 1.5px solid #6E1A0C;
+  background: repeating-linear-gradient(45deg, #A82712 0 9px, #9A2210 9px 18px);
+  box-shadow: 2px 2px 0 var(--card-shadow);
+  display: flex; align-items: center; justify-content: center;
+}
+.flip-back span { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #F4DDB4; color: #F4DDB4; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+@keyframes cardFlip { from { transform: rotateY(180deg); } to { transform: rotateY(0); } }
+/* お題の札をめくる・朱印・紙吹雪 */
+#result-topic-card { position: relative; }
+.topic-turn { animation: topicTurn .5s cubic-bezier(.3,.9,.4,1) both; }
+@keyframes topicTurn { from { transform: perspective(700px) rotateX(-90deg); } to { transform: perspective(700px) rotateX(0); } }
+.seal {
+  display: none; position: absolute; right: -6px; top: -12px; width: 58px; height: 58px; background: var(--card-bg);
+  border: 3px solid var(--accent); border-radius: 50%; color: var(--accent);
+  align-items: center; justify-content: center; font-size: 17px; font-weight: 800; line-height: 1.15;
+  transform: rotate(-12deg); pointer-events: none;
+}
+.seal.show { display: flex; animation: sealPress .34s cubic-bezier(.5,0,.8,.4) .55s both; }
+@keyframes sealPress { from { transform: rotate(-12deg) scale(1.8); opacity: 0; } 80% { transform: rotate(-12deg) scale(.93); opacity: 1; } to { transform: rotate(-12deg) scale(1); opacity: 1; } }
+#kamifubuki { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+#kamifubuki i { position: absolute; top: -24px; width: 11px; height: 15px; animation: paperFall linear both; }
+@keyframes paperFall { from { transform: translate(0,0) rotate3d(1,.4,.2,0deg); } to { transform: translate(var(--dx),108vh) rotate3d(1,.4,.2,var(--spin)); } }
+/* 最終結果 */
+.final-score { position: relative; text-align: center; padding: 1.5rem 1rem; }
+.final-score .num { font-size: 72px; font-weight: 900; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.final-score .unit { font-size: 20px; font-weight: 700; color: var(--text-primary); }
+.final-row { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--card-border); }
+.final-row:last-child { border-bottom: none; }
+.final-mark { font-size: 26px; font-weight: 800; text-align: center; line-height: 1; }
+.final-topic { font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.final-name { font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; }
+.final-kanji { font-size: 20px; font-weight: 700; letter-spacing: 3px; max-width: 110px; text-align: right; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .flip-in, .topic-turn, .seal.show { animation: none; }
+  .flip-back { display: none; }
+}
 </style>
 </head>
 <body>
 <div id="hanko">遊</div>
+<div id="kamifubuki" aria-hidden="true"></div>
 <div id="app">
 
 <!-- タイトル -->
@@ -304,7 +326,7 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
       <div style="position:absolute;top:4px;left:4px;width:150px;height:170px;background:#F4ECD8;border:1.5px solid #C8A878;border-radius:8px;"></div>
       <div style="position:absolute;top:0;left:0;width:150px;height:170px;background:#fff;border:2px solid #2A1A0A;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:3px 3px 0 #8C7355;">
         <div style="font-size:72px;font-weight:700;color:#2A1A0A;line-height:1;">漢</div>
-        <div style="font-size:12px;font-weight:600;color:#2A1A0A;letter-spacing:3px;border-top:1px solid #C8A878;padding-top:6px;width:100%;text-align:center;">漢字連想</div>
+        <div style="font-size:13px;font-weight:600;color:#2A1A0A;letter-spacing:3px;border-top:1px solid #C8A878;padding-top:6px;width:100%;text-align:center;">漢字連想</div>
       </div>
     </div>
     <div style="width:100%;height:1.5px;background:var(--accent);opacity:0.4;margin-bottom:10px;"></div>
@@ -317,11 +339,12 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
 <!-- ルール -->
 <div id="s-rules" class="screen">
   <h2 style="margin-bottom:1rem;">遊び方</h2>
-  <div class="card"><p style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">① 役割を決める</p><p>1人が「回答者」、残りが「出題者」になります。毎ラウンド役割がローテーションします。</p></div>
-  <div class="card"><p style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">② お題を確認する</p><p>出題者はスマホを受け取り、お題を確認。回答者には見せないでください。</p></div>
-  <div class="card"><p style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">③ 漢字1文字で伝える</p><p>出題者は制限時間内にお題を連想させる漢字を1文字入力します。AIbotも参加できます！</p></div>
-  <div class="card" style="border-color:var(--accent);"><p style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:6px;">⚠ 禁止ルール</p><p>お題に直接含まれている漢字を書いてはいけません。</p></div>
-  <div class="card"><p style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">④ 回答者が答える</p><p>ジャンルヒントとみんなの漢字を見て、お題を制限時間内に答えましょう！</p></div>
+  <div class="card"><p style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">① 役割を決める</p><p>1人が「回答者」、残りが「出題者」になります。毎ラウンド役割がローテーションします。</p></div>
+  <div class="card"><p style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">② お題を確認する</p><p>出題者はスマホを受け取り、お題を確認。回答者には見せないでください。</p></div>
+  <div class="card"><p style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">③ 漢字1文字で伝える</p><p>出題者は制限時間内にお題を連想させる漢字を1文字入力します。AIbotも参加できます！</p></div>
+  <div class="card" style="border-color:var(--accent);"><p style="font-size:15px;font-weight:600;color:var(--accent);margin-bottom:6px;">⚠ 禁止ルール</p><p>お題に直接含まれている漢字を書いてはいけません。</p></div>
+  <div class="card"><p style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">④ 回答者が答える</p><p>ジャンルヒントとみんなの漢字を見て、お題を制限時間内に答えましょう！</p></div>
+  <div class="card"><p style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">⑤ 終わり方を選ぶ</p><p>全員が1回ずつ回答して最終結果を見るか、好きなだけ続けるかを、ゲーム設定で選べます。</p></div>
   <button onclick="showScreen('s-title')" style="width:100%;margin-top:0.5rem;">← もどる</button>
 </div>
 
@@ -331,7 +354,7 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
   <h2 style="margin-bottom:0.5rem;">プレイヤー設定</h2>
   <p style="margin-bottom:1rem;">プレイヤーを登録してください（人間2〜6人）</p>
   <div class="card" style="margin-bottom:1rem;">
-    <p style="font-size:13px;font-weight:600;color:var(--text-secondary);text-align:center;margin-bottom:8px;">〜 人数 〜</p>
+    <p style="font-size:15px;font-weight:600;color:var(--text-secondary);text-align:center;margin-bottom:8px;">〜 人数 〜</p>
     <div class="stepper-row">
       <button class="stepper-btn" onclick="removePlayer()" id="btn-remove" aria-label="減らす">−</button>
       <span class="stepper-num" id="player-count-display">2</span>
@@ -340,15 +363,15 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
     <div id="player-list"></div>
   </div>
   <div class="card" style="margin-bottom:1rem;border-color:#A855D6;">
-    <p style="font-size:13px;font-weight:600;color:#4A0E80;margin-bottom:6px;"><svg viewBox="108 5 164 145" width="18" height="16" style="vertical-align:-3px;"><line x1="190" y1="40" x2="190" y2="22" stroke="#5B6168" stroke-width="4" stroke-linecap="round"/><circle cx="190" cy="28" r="3.5" fill="#8A8F96" stroke="#33363D" stroke-width="1.5"/><circle cx="190" cy="17" r="8" fill="#E2574A" stroke="#33363D" stroke-width="2"/><circle cx="188" cy="15" r="2" fill="#FFAFA6"/><rect x="118" y="40" width="22" height="42" rx="8" fill="#C9CDD3" stroke="#33363D" stroke-width="3.5"/><circle cx="129" cy="61" r="6" fill="#9CA1A8" stroke="#33363D" stroke-width="1.5"/><rect x="240" y="40" width="22" height="42" rx="8" fill="#C9CDD3" stroke="#33363D" stroke-width="3.5"/><circle cx="251" cy="61" r="6" fill="#9CA1A8" stroke="#33363D" stroke-width="1.5"/><rect x="128" y="38" width="124" height="104" rx="26" fill="#DCDFE3" stroke="#33363D" stroke-width="4"/><path d="M131 70 Q190 60 249 70" fill="none" stroke="#9CA1A8" stroke-width="1.5"/><circle cx="138" cy="46" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="242" cy="46" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="138" cy="134" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="242" cy="134" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="164" cy="90" r="20" fill="#FFFFFF" stroke="#33363D" stroke-width="3"/><circle cx="164" cy="90" r="9" fill="#4A90E2"/><line x1="150" y1="90" x2="178" y2="90" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/><circle cx="168" cy="85" r="3" fill="#FFFFFF"/><circle cx="216" cy="90" r="20" fill="#FFFFFF" stroke="#33363D" stroke-width="3"/><circle cx="216" cy="90" r="9" fill="#4A90E2"/><line x1="202" y1="90" x2="230" y2="90" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/><circle cx="220" cy="85" r="3" fill="#FFFFFF"/><rect x="158" y="116" width="64" height="20" rx="4" fill="#5B6168" stroke="#33363D" stroke-width="2.5"/><line x1="170" y1="116" x2="170" y2="136" stroke="#33363D" stroke-width="2"/><line x1="182" y1="116" x2="182" y2="136" stroke="#33363D" stroke-width="2"/><line x1="194" y1="116" x2="194" y2="136" stroke="#33363D" stroke-width="2"/><line x1="206" y1="116" x2="206" y2="136" stroke="#33363D" stroke-width="2"/><circle cx="228" cy="126" r="4" fill="#6FCF6F" stroke="#33363D" stroke-width="1.5"/></svg> AI出題者bot</p>
-    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">botはお題・ジャンルから連想辞書を使って漢字を選びます。</p>
+    <p style="font-size:15px;font-weight:600;color:#4A0E80;margin-bottom:6px;"><svg viewBox="108 5 164 145" width="18" height="16" style="vertical-align:-3px;"><line x1="190" y1="40" x2="190" y2="22" stroke="#5B6168" stroke-width="4" stroke-linecap="round"/><circle cx="190" cy="28" r="3.5" fill="#8A8F96" stroke="#33363D" stroke-width="1.5"/><circle cx="190" cy="17" r="8" fill="#E2574A" stroke="#33363D" stroke-width="2"/><circle cx="188" cy="15" r="2" fill="#FFAFA6"/><rect x="118" y="40" width="22" height="42" rx="8" fill="#C9CDD3" stroke="#33363D" stroke-width="3.5"/><circle cx="129" cy="61" r="6" fill="#9CA1A8" stroke="#33363D" stroke-width="1.5"/><rect x="240" y="40" width="22" height="42" rx="8" fill="#C9CDD3" stroke="#33363D" stroke-width="3.5"/><circle cx="251" cy="61" r="6" fill="#9CA1A8" stroke="#33363D" stroke-width="1.5"/><rect x="128" y="38" width="124" height="104" rx="26" fill="#DCDFE3" stroke="#33363D" stroke-width="4"/><path d="M131 70 Q190 60 249 70" fill="none" stroke="#9CA1A8" stroke-width="1.5"/><circle cx="138" cy="46" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="242" cy="46" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="138" cy="134" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="242" cy="134" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="164" cy="90" r="20" fill="#FFFFFF" stroke="#33363D" stroke-width="3"/><circle cx="164" cy="90" r="9" fill="#4A90E2"/><line x1="150" y1="90" x2="178" y2="90" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/><circle cx="168" cy="85" r="3" fill="#FFFFFF"/><circle cx="216" cy="90" r="20" fill="#FFFFFF" stroke="#33363D" stroke-width="3"/><circle cx="216" cy="90" r="9" fill="#4A90E2"/><line x1="202" y1="90" x2="230" y2="90" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/><circle cx="220" cy="85" r="3" fill="#FFFFFF"/><rect x="158" y="116" width="64" height="20" rx="4" fill="#5B6168" stroke="#33363D" stroke-width="2.5"/><line x1="170" y1="116" x2="170" y2="136" stroke="#33363D" stroke-width="2"/><line x1="182" y1="116" x2="182" y2="136" stroke="#33363D" stroke-width="2"/><line x1="194" y1="116" x2="194" y2="136" stroke="#33363D" stroke-width="2"/><line x1="206" y1="116" x2="206" y2="136" stroke="#33363D" stroke-width="2"/><circle cx="228" cy="126" r="4" fill="#6FCF6F" stroke="#33363D" stroke-width="1.5"/></svg> AI出題者bot</p>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">AIが出題者に加わり、お題に合う漢字を1文字出します。</p>
     <div id="bot-list"></div>
     <div class="btn-row" style="margin-top:0.75rem;">
       <button onclick="addBot()" id="btn-add-bot" style="border-color:#A855D6;color:#4A0E80;"><svg viewBox="108 5 164 145" width="18" height="16" style="vertical-align:-3px;"><line x1="190" y1="40" x2="190" y2="22" stroke="#5B6168" stroke-width="4" stroke-linecap="round"/><circle cx="190" cy="28" r="3.5" fill="#8A8F96" stroke="#33363D" stroke-width="1.5"/><circle cx="190" cy="17" r="8" fill="#E2574A" stroke="#33363D" stroke-width="2"/><circle cx="188" cy="15" r="2" fill="#FFAFA6"/><rect x="118" y="40" width="22" height="42" rx="8" fill="#C9CDD3" stroke="#33363D" stroke-width="3.5"/><circle cx="129" cy="61" r="6" fill="#9CA1A8" stroke="#33363D" stroke-width="1.5"/><rect x="240" y="40" width="22" height="42" rx="8" fill="#C9CDD3" stroke="#33363D" stroke-width="3.5"/><circle cx="251" cy="61" r="6" fill="#9CA1A8" stroke="#33363D" stroke-width="1.5"/><rect x="128" y="38" width="124" height="104" rx="26" fill="#DCDFE3" stroke="#33363D" stroke-width="4"/><path d="M131 70 Q190 60 249 70" fill="none" stroke="#9CA1A8" stroke-width="1.5"/><circle cx="138" cy="46" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="242" cy="46" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="138" cy="134" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="242" cy="134" r="3" fill="#9CA1A8" stroke="#33363D" stroke-width="1"/><circle cx="164" cy="90" r="20" fill="#FFFFFF" stroke="#33363D" stroke-width="3"/><circle cx="164" cy="90" r="9" fill="#4A90E2"/><line x1="150" y1="90" x2="178" y2="90" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/><circle cx="168" cy="85" r="3" fill="#FFFFFF"/><circle cx="216" cy="90" r="20" fill="#FFFFFF" stroke="#33363D" stroke-width="3"/><circle cx="216" cy="90" r="9" fill="#4A90E2"/><line x1="202" y1="90" x2="230" y2="90" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/><circle cx="220" cy="85" r="3" fill="#FFFFFF"/><rect x="158" y="116" width="64" height="20" rx="4" fill="#5B6168" stroke="#33363D" stroke-width="2.5"/><line x1="170" y1="116" x2="170" y2="136" stroke="#33363D" stroke-width="2"/><line x1="182" y1="116" x2="182" y2="136" stroke="#33363D" stroke-width="2"/><line x1="194" y1="116" x2="194" y2="136" stroke="#33363D" stroke-width="2"/><line x1="206" y1="116" x2="206" y2="136" stroke="#33363D" stroke-width="2"/><circle cx="228" cy="126" r="4" fill="#6FCF6F" stroke="#33363D" stroke-width="1.5"/></svg> botを追加</button>
       <button onclick="removeBot()" id="btn-remove-bot" disabled>botを削除</button>
     </div>
   </div>
-  <button class="primary" onclick="goToGameSettings()" style="width:100%;margin-top:0.5rem;padding:14px;letter-spacing:2px;">次へ →</button>
+  <button class="primary stick" onclick="goToGameSettings()" style="width:100%;margin-top:0.5rem;padding:14px;letter-spacing:2px;">次へ →</button>
 </div>
 
 <!-- ゲーム設定 -->
@@ -357,46 +380,34 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
   <h2 style="margin-bottom:0.5rem;">ゲーム設定</h2>
   <p style="margin-bottom:1rem;">お題のジャンルと制限時間を設定してください</p>
   <div class="card" style="margin-bottom:1rem;">
-    <p style="font-size:13px;font-weight:600;margin-bottom:8px;">最初の回答者</p>
+    <p style="font-size:15px;font-weight:600;margin-bottom:8px;">最初の回答者</p>
     <div class="genre-grid" id="first-answerer-grid"></div>
   </div>
-  <div id="genre-card-wrapper">
-    <div class="card" style="margin-bottom:1rem;">
-      <div class="genre-header-row">
-        <span class="genre-label-text">お題のジャンル</span>
-        <div class="genre-header-btns">
-          <button onclick="toggleAllGenres()" id="btn-genre-all"></button>
-          <button onclick="openSoloModal()">1つだけ</button>
-        </div>
-      </div>
-      <div class="genre-grid" id="genre-grid"></div>
-    </div>
-    <div class="modal-overlay" id="solo-modal" onclick="handleModalClick(event)">
-      <div class="modal-sheet">
-        <div class="modal-handle"></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
-          <h2 style="font-size:15px;margin:0;">1つだけ選ぶ</h2>
-          <button onclick="closeSoloModal()" style="padding:4px 10px;font-size:12px;">✕ 閉じる</button>
-        </div>
-        <div class="solo-genre-grid" id="solo-genre-grid"></div>
-      </div>
-    </div>
+  <div class="card" style="margin-bottom:1rem;">
+    <p style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:2px;">お題のジャンル</p>
+    <p style="font-size:13px;margin-bottom:10px;">いくつでも選べます</p>
+    <div class="genre-grid" id="genre-grid" style="margin-bottom:0;"></div>
   </div>
   <div class="card" style="margin-bottom:1rem;">
-    <p style="font-size:13px;font-weight:600;margin-bottom:8px;">出題者の制限時間（1人あたり）</p>
+    <p style="font-size:15px;font-weight:600;margin-bottom:8px;">出題者の制限時間（1人あたり）</p>
     <div style="display:flex;align-items:center;gap:12px;">
       <input type="range" min="10" max="60" step="5" value="30" id="hint-timer-slider" style="flex:1;" oninput="document.getElementById('hint-timer-val').textContent=this.value+'秒'"/>
       <span id="hint-timer-val" style="font-size:14px;font-weight:500;min-width:40px;text-align:right;">30秒</span>
     </div>
   </div>
   <div class="card">
-    <p style="font-size:13px;font-weight:600;margin-bottom:8px;">回答者の制限時間</p>
+    <p style="font-size:15px;font-weight:600;margin-bottom:8px;">回答者の制限時間</p>
     <div style="display:flex;align-items:center;gap:12px;">
       <input type="range" min="15" max="120" step="15" value="60" id="timer-slider" style="flex:1;" oninput="document.getElementById('timer-val').textContent=this.value+'秒'"/>
       <span id="timer-val" style="font-size:14px;font-weight:500;min-width:40px;text-align:right;">60秒</span>
     </div>
   </div>
-  <button class="primary" onclick="startGame()" style="width:100%;margin-top:0.5rem;padding:14px;letter-spacing:2px;">ゲーム開始 →</button>
+  <div class="card" style="margin-bottom:1rem;">
+    <p style="font-size:15px;font-weight:600;margin-bottom:8px;">終わり方</p>
+    <div class="genre-grid" id="end-mode-grid" style="margin-bottom:8px;"></div>
+    <p id="end-mode-desc" style="font-size:13px;"></p>
+  </div>
+  <button class="primary stick" onclick="startGame()" style="width:100%;margin-top:0.5rem;padding:14px;letter-spacing:2px;">ゲーム開始 →</button>
 </div>
 
 <!-- ラウンド開始 -->
@@ -450,26 +461,26 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
   <h2 id="ht-name" style="margin-bottom:0.25rem;"></h2>
   <p style="margin-bottom:0.75rem;">漢字1文字でお題を連想させてください</p>
   <div class="hint-timer-row">
-    <span style="font-size:12px;color:var(--text-muted);">制限時間</span>
+    <span style="font-size:13px;color:var(--text-muted);">制限時間</span>
     <span id="ht-timer-num" class="timer-num" style="font-size:16px;"></span>
   </div>
   <div class="timer-bar-wrap" style="margin-top:0;margin-bottom:0.75rem;"><div class="timer-bar" id="ht-bar"></div></div>
   <div class="cover">
-    <p style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">お題</p>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:6px;">お題</p>
     <div id="ht-topic-display" style="margin-bottom:4px;"></div>
     <div class="genre-badge-row">
-      <span style="font-size:11px;color:var(--text-muted);">ジャンル</span>
+      <span style="font-size:13px;color:var(--text-muted);">ジャンル</span>
       <span id="ht-genre-badge" class="badge badge-neutral"></span>
     </div>
     <div class="forbidden-chars" id="ht-forbidden"></div>
     <div id="ht-reload-wrap" style="margin-top:10px;">
-      <button onclick="reloadTopic()" style="font-size:12px;padding:6px 14px;color:var(--text-muted);border-color:var(--card-border);">↺ お題を変える</button>
+      <button onclick="reloadTopic()" style="font-size:13px;padding:6px 14px;color:var(--text-muted);border-color:var(--card-border);">↺ お題を変える</button>
     </div>
   </div>
-  <input type="text" id="kanji-input" maxlength="1" placeholder="漢" class="kanji-input-field"/>
+  <input type="text" id="kanji-input" maxlength="1" placeholder="漢字1文字" aria-label="漢字1文字" autocomplete="off" class="kanji-input-field"/>
   <button class="primary" onclick="submitKanji()" style="width:100%;padding:14px;margin-top:8px;font-size:16px;letter-spacing:2px;">確定</button>
   <div class="error-msg" id="kanji-error"></div>
-  <p style="font-size:12px;color:var(--text-muted);margin-top:6px;" id="ht-progress"></p>
+  <p style="font-size:13px;color:var(--text-muted);margin-top:6px;" id="ht-progress"></p>
 </div>
 
 <!-- 回答フェーズ -->
@@ -477,13 +488,13 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;">
     <div>
       <h2 style="margin-bottom:2px;">みんなの漢字</h2>
-      <p style="font-size:12px;" id="ans-answerer-label"></p>
+      <p style="font-size:13px;" id="ans-answerer-label"></p>
     </div>
     <span id="ans-timer" class="timer-num" style="background:#fff;border:1.5px solid var(--card-border);border-radius:var(--border-radius-md);padding:4px 12px;box-shadow:2px 2px 0 var(--card-shadow);min-width:72px;text-align:center;display:inline-block;"></span>
   </div>
   <div class="timer-bar-wrap"><div class="timer-bar" id="ans-bar"></div></div>
   <div style="display:flex;align-items:center;gap:6px;margin-bottom:0.75rem;">
-    <span style="font-size:12px;color:var(--text-muted);">ヒント</span>
+    <span style="font-size:13px;color:var(--text-muted);">ヒント</span>
     <span id="ans-genre-badge" class="badge badge-neutral"></span>
   </div>
   <div class="kanji-grid" id="kanji-grid-display"></div>
@@ -542,43 +553,391 @@ button:disabled { opacity: 0.35; cursor: not-allowed; }
       </div>
     </div>
   </div>
-  <div class="card" style="text-align:center;margin-bottom:1rem;">
-    <p style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">お題</p>
+  <div class="card" id="result-topic-card" style="text-align:center;margin-bottom:1rem;">
+    <div class="seal" id="result-seal" aria-hidden="true">見事</div>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:4px;">お題</p>
     <div id="result-topic-display" style="padding:0.5rem 0 0.25rem;"></div>
-    <p style="font-size:12px;color:var(--text-muted);margin-top:4px;" id="result-answerer-label"></p>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:4px;" id="result-answerer-label"></p>
   </div>
   <div class="card" style="margin-bottom:1rem;">
-    <p style="font-size:13px;font-weight:600;margin-bottom:10px;">みんなのヒント</p>
+    <p style="font-size:15px;font-weight:600;margin-bottom:10px;">みんなのヒント</p>
     <div class="kanji-grid" id="result-kanji-grid"></div>
   </div>
   <div style="display:flex;gap:10px;margin-bottom:1rem;">
     <div class="card" style="flex:1;text-align:center;margin-bottom:0;padding:0.75rem;">
-      <p style="font-size:11px;color:var(--text-muted);margin-bottom:2px;">正解数</p>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">正解数</p>
       <p id="result-correct-count" style="font-size:22px;font-weight:700;color:var(--text-primary);">0</p>
     </div>
     <div class="card" style="flex:1;text-align:center;margin-bottom:0;padding:0.75rem;">
-      <p style="font-size:11px;color:var(--text-muted);margin-bottom:2px;">連続正解数</p>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">連続正解数</p>
       <p id="result-streak-count" style="font-size:22px;font-weight:700;color:var(--accent);">0</p>
     </div>
   </div>
   <button id="btn-shuffle" onclick="shufflePlayers()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px;"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>プレイヤー順をシャッフル</button>
   <div id="shuffle-result" style="display:none;font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:10px;"></div>
-  <div class="btn-row">
-    <button class="primary" onclick="nextRound()" style="flex:1;">次のラウンド</button>
-    <button onclick="buildFirstAnswererGrid();showScreen('s-setup-game')" style="flex:1;">ゲーム設定に戻る</button>
+  <div class="btn-row stick">
+    <button class="primary" id="btn-next-round" onclick="nextRound()" style="flex:1;">次のラウンド</button>
+    <button onclick="buildFirstAnswererGrid();showScreen('s-setup-game')" style="flex:1;padding:10px 8px;">ゲーム設定に戻る</button>
   </div>
   <button onclick="showScreen('s-title')" style="width:100%;margin-top:8px;">タイトルへ</button>
+</div>
+
+<!-- 最終結果 -->
+<div id="s-final" class="screen">
+  <h2 style="margin-bottom:1rem;">最終結果</h2>
+  <div class="card final-score">
+    <div class="seal" id="final-seal" aria-hidden="true">満点</div>
+    <div><span class="num" id="final-correct"></span> <span class="unit" id="final-total"></span></div>
+    <p id="final-message" style="margin-top:10px;"></p>
+  </div>
+  <div class="card">
+    <p style="font-size:15px;font-weight:600;margin-bottom:4px;">みんなのラウンド</p>
+    <div id="final-list"></div>
+  </div>
+  <button class="primary" onclick="startGame()" style="width:100%;padding:14px;margin-bottom:8px;">同じ設定でもう一度遊ぶ</button>
+  <div class="btn-row">
+    <button onclick="buildFirstAnswererGrid();showScreen('s-setup-game')" style="flex:1;padding:10px 8px;">ゲーム設定に戻る</button>
+    <button onclick="showScreen('s-title')" style="flex:1;padding:10px 8px;">タイトルへ</button>
+  </div>
 </div>
 
 </div><!-- /app -->
 <script>
 const ALL_TOPICS={"自然・地形":[{w:"富士山",r:"ふじさん"},{w:"海岸",r:"かいがん"},{w:"森林",r:"しんりん"},{w:"砂漠",r:"さばく"},{w:"滝",r:"たき"},{w:"虹",r:"にじ"},{w:"雷",r:"かみなり"},{w:"台風",r:"たいふう"},{w:"梅雨",r:"つゆ"},{w:"初雪",r:"はつゆき"},{w:"朝焼け",r:"あさやけ"},{w:"夕陽",r:"ゆうひ"},{w:"太陽",r:"たいよう"},{w:"月",r:"つき"},{w:"地球",r:"ちきゅう"},{w:"銀河",r:"ぎんが"},{w:"彗星",r:"すいせい"},{w:"流星",r:"りゅうせい"},{w:"オーロラ"},{w:"火山",r:"かざん"},{w:"草原",r:"そうげん"},{w:"湖",r:"みずうみ"},{w:"島",r:"しま"},{w:"洞窟",r:"どうくつ"},{w:"ジャングル"},{w:"サバンナ"},{w:"氷河",r:"ひょうが"},{w:"珊瑚礁",r:"さんごしょう"}],"動物":[{w:"狐",r:"きつね"},{w:"鷹",r:"たか"},{w:"鯉",r:"こい"},{w:"蛍",r:"ほたる"},{w:"梟",r:"ふくろう"},{w:"猫",r:"ねこ"},{w:"犬",r:"いぬ"},{w:"象",r:"ぞう"},{w:"熊",r:"くま"},{w:"狼",r:"おおかみ"},{w:"鹿",r:"しか"},{w:"馬",r:"うま"},{w:"牛",r:"うし"},{w:"豚",r:"ぶた"},{w:"羊",r:"ひつじ"},{w:"蛇",r:"へび"},{w:"亀",r:"かめ"},{w:"蛙",r:"かえる"},{w:"蝶",r:"ちょう"},{w:"鷲",r:"わし"},{w:"鶴",r:"つる"},{w:"白鳥",r:"はくちょう"},{w:"虎",r:"とら"},{w:"ライオン",fk:"獅子"},{w:"パンダ"},{w:"イルカ",fk:"海豚"},{w:"クジラ",fk:"鯨"},{w:"コアラ"},{w:"フラミンゴ"},{w:"チーター"},{w:"ゴリラ"},{w:"ペンギン"},{w:"カメレオン"}],"食べ物":[{w:"寿司",r:"すし"},{w:"天ぷら",r:"てんぷら"},{w:"焼肉",r:"やきにく"},{w:"刺身",r:"さしみ"},{w:"うどん"},{w:"そば",fk:"蕎麦"},{w:"おにぎり"},{w:"ラーメン"},{w:"カレー"},{w:"ピザ"},{w:"ハンバーガー"},{w:"パスタ"},{w:"たこ焼き",r:"たこやき"},{w:"お好み焼き",r:"おこのみやき"},{w:"ケーキ"},{w:"アイスクリーム"},{w:"チョコレート"},{w:"プリン"},{w:"バーベキュー"},{w:"クレープ"},{w:"タコス"},{w:"パエリア"},{w:"マカロン"},{w:"ティラミス"},{w:"バナナ"},{w:"ぶどう",fk:"葡萄"},{w:"いちご",fk:"苺"},{w:"メロン"},{w:"マンゴー"}],"スポーツ":[{w:"サッカー"},{w:"野球",r:"やきゅう"},{w:"バスケ"},{w:"テニス"},{w:"水泳",r:"すいえい"},{w:"柔道",r:"じゅうどう"},{w:"剣道",r:"けんどう"},{w:"体操",r:"たいそう"},{w:"マラソン"},{w:"スキー"},{w:"サーフィン"},{w:"ボクシング"},{w:"ゴルフ"},{w:"卓球",r:"たっきゅう"},{w:"陸上",r:"りくじょう"},{w:"相撲",r:"すもう"},{w:"スケートボード"},{w:"ラグビー"},{w:"クライミング"},{w:"バドミントン"},{w:"アーチェリー"},{w:"フィギュアスケート"},{w:"トライアスロン"},{w:"ボウリング"},{w:"スノーボード"},{w:"フェンシング"},{w:"ダーツ"}],"乗り物":[{w:"自転車",r:"じてんしゃ"},{w:"新幹線",r:"しんかんせん"},{w:"飛行機",r:"ひこうき"},{w:"帆船",r:"はんせん"},{w:"ロケット"},{w:"熱気球",r:"ねつきゅう"},{w:"馬車",r:"ばしゃ"},{w:"潜水艦",r:"せんすいかん"},{w:"バス"},{w:"タクシー"},{w:"バイク"},{w:"トラック"},{w:"ヘリコプター"},{w:"電車",r:"でんしゃ"},{w:"宇宙船",r:"うちゅうせん"},{w:"ケーブルカー"},{w:"モノレール"},{w:"ゴンドラ"},{w:"スペースシャトル"},{w:"リムジン"}],"職業":[{w:"医者",r:"いしゃ"},{w:"料理人",r:"りょうりにん"},{w:"大工",r:"だいく"},{w:"消防士",r:"しょうぼうし"},{w:"警察官",r:"けいさつかん"},{w:"農家",r:"のうか"},{w:"宇宙飛行士",r:"うちゅうひこうし"},{w:"先生",r:"せんせい"},{w:"画家",r:"がか"},{w:"作家",r:"さっか"},{w:"探偵",r:"たんてい"},{w:"弁護士",r:"べんごし"},{w:"看護師",r:"かんごし"},{w:"漁師",r:"りょうし"},{w:"俳優",r:"はいゆう"},{w:"侍",r:"さむらい"},{w:"忍者",r:"にんじゃ"},{w:"騎士",r:"きし"},{w:"海賊",r:"かいぞく"},{w:"パイロット"},{w:"デザイナー"},{w:"プログラマー"},{w:"シェフ"},{w:"アニメーター"},{w:"ユーチューバー"},{w:"フォトグラファー"}],"場所・施設":[{w:"学校",r:"がっこう"},{w:"病院",r:"びょういん"},{w:"図書館",r:"としょかん"},{w:"駅",r:"えき"},{w:"空港",r:"くうこう"},{w:"神社",r:"じんじゃ"},{w:"寺",r:"てら"},{w:"城",r:"しろ"},{w:"温泉",r:"おんせん"},{w:"遊園地",r:"ゆうえんち"},{w:"水族館",r:"すいぞくかん"},{w:"動物園",r:"どうぶつえん"},{w:"美術館",r:"びじゅつかん"},{w:"映画館",r:"えいがかん"},{w:"スタジアム"},{w:"コンビニ"},{w:"プラネタリウム"},{w:"カジノ"},{w:"スパ"},{w:"マリーナ"}],"感情・概念":[{w:"愛",r:"あい"},{w:"夢",r:"ゆめ"},{w:"希望",r:"きぼう"},{w:"勇気",r:"ゆうき"},{w:"友情",r:"ゆうじょう"},{w:"平和",r:"へいわ"},{w:"自由",r:"じゆう"},{w:"真実",r:"しんじつ"},{w:"幸福",r:"こうふく"},{w:"孤独",r:"こどく"},{w:"怒り",r:"いかり"},{w:"悲しみ",r:"かなしみ"},{w:"喜び",r:"よろこび"},{w:"恐怖",r:"きょうふ"},{w:"感謝",r:"かんしゃ"},{w:"誇り",r:"ほこり"},{w:"絆",r:"きずな"},{w:"正義",r:"せいぎ"},{w:"勝利",r:"しょうり"},{w:"敗北",r:"はいぼく"},{w:"ノスタルジア"},{w:"トラウマ"},{w:"カリスマ"},{w:"ユートピア"}],"季節・行事":[{w:"花見",r:"はなみ"},{w:"夏祭り",r:"なつまつり"},{w:"花火",r:"はなび"},{w:"紅葉",r:"こうよう"},{w:"初雪",r:"はつゆき"},{w:"お正月",r:"おしょうがつ"},{w:"クリスマス"},{w:"ハロウィン"},{w:"誕生日",r:"たんじょうび"},{w:"卒業",r:"そつぎょう"},{w:"結婚",r:"けっこん"},{w:"運動会",r:"うんどうかい"},{w:"受験",r:"じゅけん"},{w:"七夕",r:"たなばた"},{w:"節分",r:"せつぶん"},{w:"お盆",r:"おぼん"},{w:"バレンタイン"},{w:"イースター"},{w:"カーニバル"}],"趣味・活動":[{w:"読書",r:"どくしょ"},{w:"音楽",r:"おんがく"},{w:"料理",r:"りょうり"},{w:"睡眠",r:"すいみん"},{w:"掃除",r:"そうじ"},{w:"ゲーム"},{w:"映画",r:"えいが"},{w:"写真",r:"しゃしん"},{w:"踊り",r:"おどり"},{w:"釣り",r:"つり"},{w:"登山",r:"とざん"},{w:"散歩",r:"さんぽ"},{w:"キャンプ"},{w:"旅行",r:"りょこう"},{w:"ガーデニング"},{w:"DIY"},{w:"コスプレ"},{w:"ボランティア"},{w:"ポッドキャスト"},{w:"アクアリウム"}],"植物・花":[{w:"桜",r:"さくら"},{w:"バラ",fk:"薔薇"},{w:"ひまわり",fk:"向日葵"},{w:"チューリップ"},{w:"梅",r:"うめ"},{w:"蓮",r:"はす"},{w:"竹",r:"たけ"},{w:"松",r:"まつ"},{w:"紅葉",r:"もみじ"},{w:"朝顔",r:"あさがお"},{w:"菊",r:"きく"},{w:"藤",r:"ふじ"},{w:"アジサイ",fk:"紫陽花"},{w:"コスモス",fk:"秋桜"},{w:"ラベンダー"},{w:"サボテン",fk:"仙人掌"},{w:"クローバー"}],"テクノロジー":[{w:"コンピュータ"},{w:"スマートフォン"},{w:"ロボット"},{w:"人工知能",r:"じんこうちのう"},{w:"インターネット"},{w:"テレビ"},{w:"カメラ"},{w:"時計",r:"とけい"},{w:"冷蔵庫",r:"れいぞうこ"},{w:"洗濯機",r:"せんたくき"},{w:"ドローン"},{w:"衛星",r:"えいせい"},{w:"ブロックチェーン"},{w:"メタバース"},{w:"バーチャルリアリティ"},{w:"クラウド"},{w:"3Dプリンター"},{w:"スマートウォッチ"},{w:"量子コンピュータ",r:"りょうしコンピュータ"}],"国・地域":[{w:"日本",r:"にほん"},{w:"中国",r:"ちゅうごく"},{w:"韓国",r:"かんこく"},{w:"アメリカ"},{w:"フランス"},{w:"イギリス"},{w:"ドイツ"},{w:"イタリア"},{w:"スペイン"},{w:"ブラジル"},{w:"インド"},{w:"エジプト"},{w:"ロシア"},{w:"カナダ"},{w:"オーストラリア"},{w:"メキシコ"},{w:"ギリシャ"},{w:"北海道",r:"ほっかいどう"},{w:"沖縄",r:"おきなわ"},{w:"京都",r:"きょうと"},{w:"トルコ"},{w:"タイ"},{w:"ベトナム"},{w:"ポルトガル"},{w:"ノルウェー"},{w:"ニュージーランド"},{w:"ペルー"},{w:"ケニア"}],"偉人":[{w:"伊藤博文",r:"いとうひろぶみ"},{w:"坂本龍馬",r:"さかもとりょうま"},{w:"織田信長",r:"おだのぶなが"},{w:"豊臣秀吉",r:"とよとみひでよし"},{w:"徳川家康",r:"とくがわいえやす"},{w:"源頼朝",r:"みなもとのよりとも"},{w:"聖徳太子",r:"しょうとくたいし"},{w:"紫式部",r:"むらさきしきぶ"},{w:"夏目漱石",r:"なつめそうせき"},{w:"野口英世",r:"のぐちひでよ"},{w:"本田宗一郎",r:"ほんだそういちろう"},{w:"ナポレオン"},{w:"シェイクスピア"},{w:"ダ・ヴィンチ"},{w:"アインシュタイン"},{w:"モーツァルト"},{w:"ベートーベン"},{w:"ニュートン"},{w:"ガリレオ"},{w:"マザー・テレサ"},{w:"チャーチル"},{w:"ガンジー"},{w:"マリー・キュリー"},{w:"スティーブ・ジョブズ"},{w:"ピカソ"},{w:"マイケル・ジャクソン"},{w:"チャップリン"}],"神話・伝説":[{w:"龍",r:"りゅう"},{w:"鬼",r:"おに"},{w:"天狗",r:"てんぐ"},{w:"河童",r:"かっぱ"},{w:"人魚",r:"にんぎょ"},{w:"妖精",r:"ようせい"},{w:"ドラゴン"},{w:"ユニコーン"},{w:"ゾンビ"},{w:"バンパイア"},{w:"狼男",r:"おおかみおとこ"},{w:"鳳凰",r:"ほうおう"},{w:"フェニックス"},{w:"ケルベロス"},{w:"メデューサ"},{w:"妖怪",r:"ようかい"},{w:"雪女",r:"ゆきおんな"},{w:"座敷童",r:"ざしきわらし"}],"エンタメ・文化":[{w:"アニメ"},{w:"マンガ",fk:"漫画"},{w:"映画",r:"えいが"},{w:"ドラマ"},{w:"ミュージカル"},{w:"コンサート"},{w:"ライブ"},{w:"ポップス"},{w:"ジャズ"},{w:"クラシック"},{w:"ヒップホップ"},{w:"ロック"},{w:"バレエ"},{w:"サーカス"},{w:"落語",r:"らくご"},{w:"歌舞伎",r:"かぶき"},{w:"茶道",r:"さどう"},{w:"書道",r:"しょどう"},{w:"俳句",r:"はいく"},{w:"フラダンス"},{w:"ブレイクダンス"},{w:"ヨガ"}],"ファッション":[{w:"スーツ"},{w:"着物",r:"きもの"},{w:"ドレス"},{w:"デニム"},{w:"スニーカー"},{w:"ハイヒール"},{w:"サングラス"},{w:"マフラー"},{w:"ネクタイ"},{w:"ベレー帽",r:"ベレーぼう"},{w:"ビキニ"},{w:"パーカー"},{w:"トレンチコート"},{w:"タキシード"},{w:"浴衣",r:"ゆかた"},{w:"振袖",r:"ふりそで"}]};
-const BOT_DICT={"富士山":["峰:日本一高い頂上","雪:万年雪をいただく","霊:霊峰と呼ばれる","白:雪化粧の白さ","神:神聖な山","岩:溶岩の岩肌","崇:崇高な存在","仰:仰ぎ見る山","絶:絶景が広がる","孤:孤高にそびえる","秀:秀麗な山容","霞:霞がかかる"],"海岸":["波:打ち寄せる波","砂:砂浜","潮:潮の香り","岩:岩礁","磯:磯の香り","渚:渚を歩く","浜:浜辺","崖:海食崖","断:断崖絶壁","蒼:蒼い海","飛:飛沫が上がる","砕:波が砕ける"],"森林":["緑:深い緑","陰:木陰","葉:落ち葉","苔:苔むす地面","霧:霧が立ちこめる","鬱:鬱蒼と茂る","菌:キノコが生える","腐:腐葉土","幽:幽玄な雰囲気","杉:杉の木立","蔦:蔦が絡まる","巨:巨木"],"砂漠":["乾:乾燥地帯","渇:水が渇く","蜃:蜃気楼","灼:灼熱の太陽","孤:孤独な旅","砂:砂の大地","丘:砂丘","曠:曠野に広がる","星:星が美しい夜","骨:白骨化した骨","征:砂漠を征く","荒:荒涼とした"],"滝":["轟:轟音","落:水が落ちる","瀑:滝の別名","飛:飛沫が飛ぶ","虹:滝に虹がかかる","冷:冷たい水しぶき","急:急流","岩:岩を伝う","清:清らかな水","壮:壮大な景観","奔:奔流","激:激しい流れ"],"虹":["七:七色","弧:弧を描く","雨:雨上がりに出る","霓:副虹","架:橋を架けるよう","淡:淡い色合い","幻:幻のように消える","祝:幸運の兆し","跨:空に跨る","瞬:瞬く間に消える","曲:曲線を描く","彩:色彩豊か"],"雷":["轟:轟音","閃:稲妻が閃く","震:大地が震える","怖:恐ろしい","嵐:嵐の前兆","鳴:鳴り響く","裂:空を裂く","轍:轍のように","猛:猛烈な雷雨","瞬:一瞬の閃光","落:落雷","劈:大気を劈く"],"台風":["暴:暴風雨","渦:渦巻き","猛:猛烈","接:接近","避:避難","上陸:上陸する","破:建物を破壊","荒:海が荒れる","備:備えが必要","瞬:瞬く間に発達","眼:台風の眼","巨:巨大な渦"],"梅雨":["湿:湿気","霧:霧雨","鬱:気持ちが鬱","傘:傘が手放せない","長:長雨","紫:紫陽花が咲く","蒸:蒸し暑い","黴:黴が生えやすい","滴:水滴が落ちる","憂:憂鬱な季節","霞:霞がかかる","潤:大地が潤う"],"初雪":["白:白銀","冬:冬の訪れ","純:純白","舞:雪が舞う","積:雪が積もる","静:静寂な世界","幽:幽玄な景色","覆:大地を覆う","柔:柔らかな雪","粉:粉雪","儚:儚く溶ける","凛:凛とした冷たさ"],"太陽":["熱:熱エネルギー","輝:輝く","恵:恵みをもたらす","暖:暖かさ","昇:昇る太陽","沈:夕暮れに沈む","灼:肌を灼く","万:万物を照らす","紅:紅い夕日","眩:眩しい","核:核融合","燃:燃え続ける"],"月":["照:月明かり","潮:潮の満ち引き","望:望月","朧:朧月夜","満:満月","欠:欠ける月","銀:銀色に輝く","幽:幽かな明かり","遠:遠い星","引:引力","静:静かな夜","宵:宵の月"],"地球":["丸:球体","緑:緑の星","命:命が宿る","青:青い惑星","廻:自転・公転","磁:磁場","覆:大気が覆う","海:海が広がる","陸:大陸","営:生命が営む","母:母なる大地","守:守るべき星"],"銀河":["渦:渦巻き銀河","宙:宇宙","塵:星間塵","億:億の星","螺:螺旋状","暗:暗黒物質","壮:壮大なスケール","眺:遥かな眺め","瞬:瞬く星々","幽:幽玄な宇宙","旋:旋回する","孤:孤独な旅"],"流星":["瞬:一瞬で消える","願:願いを込める","焼:大気で燃え尽きる","夜:夜空を駆ける","速:猛スピード","痕:流星痕","曳:尾を曳く","燦:燦然と輝く","刹:刹那の輝き","儚:儚い命","奔:奔走する","弧:弧を描く"],"狐":["狡:狡賢い","化:化ける伝説","尾:ふさふさの尾","縁:稲荷神の使い","狩:巧みに狩る","嗅:鋭い嗅覚","橙:橙色の毛","鋭:鋭い耳","惑:人を惑わす","謀:謀略を巡らす","古:古狐","幻:幻を見せる"],"猫":["爪:鋭い爪","毛:柔らかい毛","甘:甘える","独:独立心が強い","柔:柔軟な体","忍:忍び足","丸:丸くなって眠る","伸:伸びをする","警:警戒心","縄:縄張りを持つ","艶:艶やかな毛","瞳:縦長の瞳"],"犬":["忠:忠実","吠:吠える","鼻:嗅覚","番:番犬","尾:尻尾を振る","従:従順","嗅:嗅ぎまわる","駆:駆け回る","護:護衛する","仲:仲良し","懐:懐く","愛:愛される"],"象":["巨:巨体","鼻:長い鼻","牙:大きな牙","群:群れで生活","記:記憶力が高い","厚:厚い皮膚","踏:大地を踏みしめる","長:長命","賢:賢い","悼:仲間を悼む","猛:猛進","灰:灰色の肌"],"虎":["縞:縞模様","猛:猛々しい","爪:鋭い爪","咆:咆哮","密:密林に棲む","孤:単独行動","鋭:鋭い牙","跳:跳びかかる","威:威圧感","俊:俊敏な動き","獰:獰猛","百:百獣の王"],"ライオン":["鬣:たてがみ","群:プライド","咆:咆哮","草:草原","誇:誇り高い","威:威厳","牙:鋭い牙","雄:雄々しい","傲:傲然とした","睥:睥睨する","狩:狩りをする","百:百獣の王"],"パンダ":["竹:竹を食べる","稀:希少種","愛:愛くるしい","丸:丸い体","悠:悠然としている","穏:穏やかな性格","胖:ふっくらした体","眠:よく眠る","孤:孤高の存在","匹:少ない個体数","笹:笹を食べる","幼:幼い顔立ち"],"イルカ":["賢:知能が高い","跳:跳ねる","群:群れで泳ぐ","笑:笑顔に見える","鳴:声でコミュニケーション","遊:遊ぶのが好き","俊:俊敏な動き","波:波乗り","親:人懐っこい","超:超音波を使う","躍:躍動感","協:協力して狩る"],"クジラ":["巨:巨大","潜:深海に潜る","歌:クジラの歌","噴:潮吹き","回:回遊する","悠:悠然と泳ぐ","深:深海","孤:孤独に泳ぐ","長:長命","哺:哺乳類","温:温かい血","遥:遥かな旅"],"寿司":["鮮:新鮮な魚","酢:酢飯","旬:旬の食材","握:握り寿司","匠:職人の匠","刃:包丁の刃","光:光物の魚","脂:脂の乗った魚","艶:艶やかな魚","桶:寿司桶","赤:赤身の魚","丁:丁寧な仕事"],"天ぷら":["揚:揚げ料理","衣:衣をつける","旬:旬の野菜","軽:軽い食感","油:油で揚げる","熱:熱々","塩:天塩でいただく","音:揚げる音","透:衣が透ける","串:串に刺した","香:香ばしい","鮮:鮮やかな色"],"焼肉":["煙:煙が出る","炭:炭火焼き","香:肉の香り","宴:宴会","脂:脂が滴る","赤:赤い肉","網:網で焼く","焦:焦げ目がつく","旨:旨み","祝:お祝いの席","豪:豪快に食べる","噛:噛みしめる"],"刺身":["鮮:新鮮な魚","醤:醤油で食べる","旬:旬の魚","薄:薄く切る","桜:桜の花びらのよう","艶:艶やかな身","透:身が透き通る","甘:甘みのある魚","脂:脂が乗る","藻:藻の上に盛る","剣:剣のように薄く","匠:職人の技"],"ラーメン":["麺:麺料理","汁:スープ","濃:濃厚な味","湯:湯気が立つ","脂:脂が浮く","旨:旨みたっぷり","煮:じっくり煮込む","香:香りが立つ","弾:弾力ある麺","炙:チャーシューを炙る","豚:豚骨スープ","醤:醤油ベース"],"カレー":["辛:スパイシー","香:香辛料","黄:黄色い色","煮:じっくり煮る","奥:奥深い味","炒:玉ねぎを炒める","磨:スパイスを磨る","汗:汗をかく辛さ","溶:ルーが溶ける","混:スパイスを混ぜる","旨:旨み深い","秘:秘伝のレシピ"],"サッカー":["蹴:ボールを蹴る","球:丸いボール","網:ゴールネット","陣:陣地取り","走:走り回る","跳:ヘディング","競:競い合う","闘:闘志","俊:俊敏な動き","戦:戦術","勝:勝利","統:チームの統率"],"野球":["投:投球","打:打撃","塁:塁を走る","捕:捕球","守:守備","策:作戦","飛:飛球","滑:スライディング","伸:腕を伸ばす","狙:狙い球","渾:渾身の一投","弾:弾丸ライナー"],"柔道":["礼:礼節","投:投げ技","締:締め技","抑:抑え込み","捌:体を捌く","払:足払い","崩:体勢を崩す","捻:捻り技","極:関節を極める","礼:一礼から始まる","道:武道の道","袖:袖を掴む"],"マラソン":["耐:耐久力","継:継続","汗:汗をかく","完:完走","苦:苦しい中盤","呼:呼吸を整える","踏:大地を踏む","疾:疾走","孤:孤独な戦い","脚:脚力","執:執念","極:極限状態"],"スキー":["滑:滑走","斜:急斜面","冬:冬のスポーツ","粉:粉雪","飛:ジャンプ台から飛ぶ","疾:疾走","白:白銀の世界","彫:雪面を彫るように","磨:磨かれた技術","急:急降下","爽:爽快感","転:転倒"],"新幹線":["弾:弾丸列車","俊:俊足","振:振り子式","窓:窓から景色","静:静粛性","先:先頭車両","翼:翼のような形","隧:トンネルを抜ける","轟:走る音","滑:滑らかな走行","旅:旅の足","縦:日本縦断"],"飛行機":["翼:大きな翼","雲:雲の上","轟:轟音","昇:上昇","窓:窓から景色","国:国際線","浮:浮き上がる","揚:揚力","旋:旋回","着:着陸","轍:飛行機雲","遥:遥か彼方へ"],"ロケット":["噴:噴射","炎:炎を噴く","宙:宇宙へ","轟:轟音","鋭:鋭い機体","突:突き刺すように","貫:大気を貫く","振:振動","逃:重力を逃れる","脱:大気圏を脱する","挑:宇宙に挑む","孤:孤独な飛行"],"医者":["治:病を治す","聴:聴診器","命:命を救う","薬:薬を処方","診:診察する","縫:傷を縫う","徹:徹夜で手術","救:救命","鋭:鋭い目","冷:冷静な判断","誓:誓いを守る","献:患者に献身"],"消防士":["炎:炎と戦う","救:人命救助","危:危険な現場","放:放水する","煙:煙の中へ","勇:勇気","梯:梯子を登る","轟:轟音の中","破:扉を破る","命:命がけ","熱:熱い現場","献:献身的"],"探偵":["謎:謎を解く","推:推理","観:鋭い観察","証:証拠を集める","潜:潜入調査","影:影のように追う","暴:真実を暴く","洞:洞察力","煙:煙幕を張る","夜:夜に行動","尾:尾行する","迫:真相に迫る"],"侍":["刀:刀を持つ","忠:主君に忠義","切:切腹","武:武士道","礼:礼節","凛:凛とした立ち姿","誇:誇りを持つ","騎:馬に乗る","盾:盾となる","鍛:刀を鍛える","魂:刀に魂を込める","散:潔く散る"],"忍者":["隠:隠密行動","闇:闇に紛れる","術:忍術","影:影のように","俊:素早い動き","潜:潜伏する","遁:遁走術","縄:縄を使う","刃:手裏剣","翻:素早く翻る","欺:敵を欺く","幻:幻惑させる"],"海賊":["略:略奪","宝:宝探し","旗:海賊旗","荒:荒くれ者","嵐:嵐の海","帆:帆を張る","剣:剣を振る","眼:眼帯","呪:呪われた財宝","冒:冒険","刺:入れ墨","自:自由な航海"],"学校":["鐘:チャイム","門:校門","規:校則","育:教育","友:友達","試:試験","黒:黒板","鉛:鉛筆","机:机を並べる","蛍:蛍光灯","喧:賑やか","卒:卒業"],"神社":["鳥:鳥居","祀:神を祀る","縄:しめ縄","祈:祈り","参:参拝","御:御神体","幣:玉串","清:清め","依:神が依り宿る","森:鎮守の森","狐:お稲荷さん","響:鈴の音"],"城":["石:石垣","天:天守閣","堀:お堀","守:防衛","戦:戦の舞台","落:落城","威:威厳","歴:歴史の証人","雅:優雅な建物","風:風格","覇:覇者の象徴","攻:攻め落とす"],"温泉":["湯:温かい湯","癒:癒し","湧:湧き出る","硫:硫黄の香り","露:露天風呂","裸:裸で入浴","白:白い湯煙","治:療養","霧:湯煙が霧のよう","旅:旅の疲れを癒す","源:源泉","浸:湯に浸かる"],"愛":["温:温かい気持ち","深:深い絆","捧:捧げる心","慈:慈しむ","誓:誓い","永:永遠に","包:包み込む","盲:盲目的な","芽:芽生える","貫:貫き通す","育:育む","献:尽くす"],"夢":["叶:夢が叶う","遥:遥か彼方","眠:眠り","幻:幻のよう","追:追い続ける","描:夢を描く","壮:壮大な夢","儚:儚い夢","奔:夢に向かって奔走","抱:夢を抱く","破:夢が破れる","輝:輝く未来"],"希望":["光:希望の光","芽:芽が出る","先:先に続く道","灯:灯りをともす","開:道が開ける","萌:萌え出る","暁:暁のように","照:照らす","抱:希望を抱く","揺:揺るぎない","待:待ち望む","晴:晴れやかな"],"勇気":["挑:挑戦","克:克服","立:立ち向かう","鼓:鼓舞","奮:奮い立つ","貫:貫き通す","覚:覚悟を決める","突:突き進む","震:震える足で進む","燃:燃える闘志","砕:困難を砕く","敢:敢然と立ち向かう"],"花見":["散:花びらが散る","宴:宴会","酒:お酒を飲む","儚:儚い命","霞:霞がかかる","酔:酔いしれる","薄:薄いピンク","雅:雅な光景","敷:花びらが敷き詰まる","眺:眺める","揺:風に揺れる","誘:誘われる"],"花火":["夜:夜空に咲く","輝:輝く光","轟:轟音","散:散る美しさ","儚:儚い輝き","歓:歓声","彩:色彩豊か","玉:打ち上げ玉","映:水面に映る","夏:夏の風物詩","煙:煙が残る","弾:弾けるように"],"七夕":["織:織姫","彦:彦星","短:短冊","天:天の川","願:願いを込める","逢:年に一度逢う","笹:笹に飾る","星:星に願いを","渡:川を渡る","糸:機織りの糸","涙:雨は涙","彩:色とりどりの飾り"],"読書":["没:本に没入","想:想像の世界","静:静かに読む","頁:ページをめくる","染:心に染み入る","沈:物語に沈む","旅:本の中の旅","紙:紙の香り","啓:啓発される","睡:眠くなる","蛍:蛍の光で読む","積:積読"],"桜":["散:散る美しさ","儚:儚い命","淡:淡いピンク","宴:花見","霞:霞のような","吹:風に吹かれる","舞:花びらが舞う","染:桜色に染まる","惜:散るのが惜しい","薄:薄紅色","吹雪:桜吹雪","爛:爛漫と咲く"],"梅":["香:香りが良い","先:桜より先に咲く","凛:凛と咲く","寒:寒い中で咲く","実:梅の実","酸:梅干しの酸味","雪:雪の中で咲く","節:節分の頃","白:白梅","紅:紅梅","忍:寒さに忍耐","春:春を告げる"],"竹":["節:節がある","直:真っ直ぐ伸びる","剛:しなやかで強い","中:中が空洞","青:青々とした","割:割れやすい","刀:刀の素材","笛:竹笛","籠:竹かご","繁:繁茂する","伸:ぐんぐん伸びる","軽:軽くて強い"],"龍":["鱗:うろこ","天:天に昇る","雲:雲を操る","皇:皇帝の象徴","渦:渦を巻く","猛:猛々しい","飛:天を飛ぶ","爪:鋭い爪","巨:巨大な体","霊:霊験あらたか","轟:轟く声","威:威圧的な存在"],"鬼":["角:角がある","豆:豆で退治","鬼:恐ろしい","地:地獄の番人","力:怪力","猛:猛々しい","魂:魂を奪う","闇:闇から現れる","裂:裂けた口","追:追い払う","宿:宿る","凄:凄まじい"],"ドラゴン":["炎:炎を吐く","鱗:鱗の体","宝:宝を守る","猛:猛々しい","空:空を飛ぶ","巨:巨大","爪:鋭い爪","翼:大きな翼","轟:轟く声","魔:魔の存在","威:威圧的","覇:覇者"],"アニメ":["声:声優","感:感動","夢:夢のある世界","絵:絵が動く","泣:泣ける","笑:笑える","設:世界観の設定","萌:萌えるキャラ","熱:熱い展開","謎:謎が深まる","共:共感する","続:続きが気になる"],"落語":["笑:笑いを生む","語:語りの芸","扇:扇子一本","江:江戸の芸","師:師匠","高:高座","座:座って演じる","粋:粋な話","噺:お噺","間:絶妙な間","艶:艶笑話","師:師弟関係"],"歌舞伎":["華:華やかな衣装","伝:伝統芸能","男:男性が演じる","隈:隈取り","見:見得を切る","荒:荒事","柔:和事","幕:幕が開く","義:義太夫","揚:揚げ幕","絢:絢爛豪華","型:型の芸"],"着物":["絹:絹の生地","和:和の美","帯:帯を締める","染:染め物","袖:大きな袖","柄:美しい柄","結:帯を結ぶ","纏:体に纏う","艶:艶やかな","裾:裾を引く","衿:衿を合わせる","袂:袂を分かつ"],"浴衣":["夏:夏の装い","祭:夏祭りで着る","綿:綿素材","涼:涼しげ","帯:帯を結ぶ","下駄:下駄を履く","縁:縁台に腰掛ける","揺:裾が揺れる","涼:涼やか","花:花柄","艶:艶やか","宵:宵の祭り"]};
+const BOT_DICT={"富士山":["峰:日本一高い頂上","雪:万年雪をいただく","霊:霊峰と呼ばれる","白:雪化粧の白さ","神:神聖な山","岩:溶岩の岩肌","崇:崇高な存在","仰:仰ぎ見る山","絶:絶景が広がる","孤:孤高にそびえる","秀:秀麗な山容","霞:霞がかかる"],"海岸":["波:打ち寄せる波","砂:砂浜","潮:潮の香り","岩:岩礁","磯:磯の香り","渚:渚を歩く","浜:浜辺","崖:海食崖","断:断崖絶壁","蒼:蒼い海","飛:飛沫が上がる","砕:波が砕ける"],"森林":["緑:深い緑","陰:木陰","葉:落ち葉","苔:苔むす地面","霧:霧が立ちこめる","鬱:鬱蒼と茂る","菌:キノコが生える","腐:腐葉土","幽:幽玄な雰囲気","杉:杉の木立","蔦:蔦が絡まる","巨:巨木"],"砂漠":["乾:乾燥地帯","渇:水が渇く","蜃:蜃気楼","灼:灼熱の太陽","孤:孤独な旅","砂:砂の大地","丘:砂丘","曠:曠野に広がる","星:星が美しい夜","骨:白骨化した骨","征:砂漠を征く","荒:荒涼とした"],"滝":["轟:轟音","落:水が落ちる","瀑:滝の別名","飛:飛沫が飛ぶ","虹:滝に虹がかかる","冷:冷たい水しぶき","急:急流","岩:岩を伝う","清:清らかな水","壮:壮大な景観","奔:奔流","激:激しい流れ"],"虹":["七:七色","弧:弧を描く","雨:雨上がりに出る","霓:副虹","架:橋を架けるよう","淡:淡い色合い","幻:幻のように消える","祝:幸運の兆し","跨:空に跨る","瞬:瞬く間に消える","曲:曲線を描く","彩:色彩豊か"],"雷":["轟:轟音","閃:稲妻が閃く","震:大地が震える","怖:恐ろしい","嵐:嵐の前兆","鳴:鳴り響く","裂:空を裂く","轍:轍のように","猛:猛烈な雷雨","瞬:一瞬の閃光","落:落雷","劈:大気を劈く"],"台風":["暴:暴風雨","渦:渦巻き","猛:猛烈","接:接近","避:避難","陸:上陸する","破:建物を破壊","荒:海が荒れる","備:備えが必要","瞬:瞬く間に発達","眼:台風の眼","巨:巨大な渦"],"梅雨":["湿:湿気","霧:霧雨","鬱:気持ちが鬱","傘:傘が手放せない","長:長雨","紫:紫陽花が咲く","蒸:蒸し暑い","黴:黴が生えやすい","滴:水滴が落ちる","憂:憂鬱な季節","霞:霞がかかる","潤:大地が潤う"],"初雪":["白:白銀","冬:冬の訪れ","純:純白","舞:雪が舞う","積:雪が積もる","静:静寂な世界","幽:幽玄な景色","覆:大地を覆う","柔:柔らかな雪","粉:粉雪","儚:儚く溶ける","凛:凛とした冷たさ"],"太陽":["熱:熱エネルギー","輝:輝く","恵:恵みをもたらす","暖:暖かさ","昇:昇る太陽","沈:夕暮れに沈む","灼:肌を灼く","万:万物を照らす","紅:紅い夕日","眩:眩しい","核:核融合","燃:燃え続ける"],"月":["照:月明かり","潮:潮の満ち引き","望:望月","朧:朧月夜","満:満月","欠:欠ける月","銀:銀色に輝く","幽:幽かな明かり","遠:遠い星","引:引力","静:静かな夜","宵:宵の月"],"地球":["丸:球体","緑:緑の星","命:命が宿る","青:青い惑星","廻:自転・公転","磁:磁場","覆:大気が覆う","海:海が広がる","陸:大陸","営:生命が営む","母:母なる大地","守:守るべき星"],"銀河":["渦:渦巻き銀河","宙:宇宙","塵:星間塵","億:億の星","螺:螺旋状","暗:暗黒物質","壮:壮大なスケール","眺:遥かな眺め","瞬:瞬く星々","幽:幽玄な宇宙","旋:旋回する","孤:孤独な旅"],"流星":["瞬:一瞬で消える","願:願いを込める","焼:大気で燃え尽きる","夜:夜空を駆ける","速:猛スピード","痕:流星痕","曳:尾を曳く","燦:燦然と輝く","刹:刹那の輝き","儚:儚い命","奔:奔走する","弧:弧を描く"],"狐":["狡:狡賢い","化:化ける伝説","尾:ふさふさの尾","縁:稲荷神の使い","狩:巧みに狩る","嗅:鋭い嗅覚","橙:橙色の毛","鋭:鋭い耳","惑:人を惑わす","謀:謀略を巡らす","古:古狐","幻:幻を見せる"],"猫":["爪:鋭い爪","毛:柔らかい毛","甘:甘える","独:独立心が強い","柔:柔軟な体","忍:忍び足","丸:丸くなって眠る","伸:伸びをする","警:警戒心","縄:縄張りを持つ","艶:艶やかな毛","瞳:縦長の瞳"],"犬":["忠:忠実","吠:吠える","鼻:嗅覚","番:番犬","尾:尻尾を振る","従:従順","嗅:嗅ぎまわる","駆:駆け回る","護:護衛する","仲:仲良し","懐:懐く","愛:愛される"],"象":["巨:巨体","鼻:長い鼻","牙:大きな牙","群:群れで生活","記:記憶力が高い","厚:厚い皮膚","踏:大地を踏みしめる","長:長命","賢:賢い","悼:仲間を悼む","猛:猛進","灰:灰色の肌"],"虎":["縞:縞模様","猛:猛々しい","爪:鋭い爪","咆:咆哮","密:密林に棲む","孤:単独行動","鋭:鋭い牙","跳:跳びかかる","威:威圧感","俊:俊敏な動き","獰:獰猛","百:百獣の王"],"ライオン":["鬣:たてがみ","群:プライド","咆:咆哮","草:草原","誇:誇り高い","威:威厳","牙:鋭い牙","雄:雄々しい","傲:傲然とした","睥:睥睨する","狩:狩りをする","百:百獣の王"],"パンダ":["竹:竹を食べる","稀:希少種","愛:愛くるしい","丸:丸い体","悠:悠然としている","穏:穏やかな性格","胖:ふっくらした体","眠:よく眠る","孤:孤高の存在","匹:少ない個体数","笹:笹を食べる","幼:幼い顔立ち"],"イルカ":["賢:知能が高い","跳:跳ねる","群:群れで泳ぐ","笑:笑顔に見える","鳴:声でコミュニケーション","遊:遊ぶのが好き","俊:俊敏な動き","波:波乗り","親:人懐っこい","超:超音波を使う","躍:躍動感","協:協力して狩る"],"クジラ":["巨:巨大","潜:深海に潜る","歌:クジラの歌","噴:潮吹き","回:回遊する","悠:悠然と泳ぐ","深:深海","孤:孤独に泳ぐ","長:長命","哺:哺乳類","温:温かい血","遥:遥かな旅"],"寿司":["鮮:新鮮な魚","酢:酢飯","旬:旬の食材","握:握り寿司","匠:職人の匠","刃:包丁の刃","光:光物の魚","脂:脂の乗った魚","艶:艶やかな魚","桶:寿司桶","赤:赤身の魚","丁:丁寧な仕事"],"天ぷら":["揚:揚げ料理","衣:衣をつける","旬:旬の野菜","軽:軽い食感","油:油で揚げる","熱:熱々","塩:天塩でいただく","音:揚げる音","透:衣が透ける","串:串に刺した","香:香ばしい","鮮:鮮やかな色"],"焼肉":["煙:煙が出る","炭:炭火焼き","香:肉の香り","宴:宴会","脂:脂が滴る","赤:赤い肉","網:網で焼く","焦:焦げ目がつく","旨:旨み","祝:お祝いの席","豪:豪快に食べる","噛:噛みしめる"],"刺身":["鮮:新鮮な魚","醤:醤油で食べる","旬:旬の魚","薄:薄く切る","桜:桜の花びらのよう","艶:艶やかな身","透:身が透き通る","甘:甘みのある魚","脂:脂が乗る","藻:藻の上に盛る","剣:剣のように薄く","匠:職人の技"],"ラーメン":["麺:麺料理","汁:スープ","濃:濃厚な味","湯:湯気が立つ","脂:脂が浮く","旨:旨みたっぷり","煮:じっくり煮込む","香:香りが立つ","弾:弾力ある麺","炙:チャーシューを炙る","豚:豚骨スープ","醤:醤油ベース"],"カレー":["辛:スパイシー","香:香辛料","黄:黄色い色","煮:じっくり煮る","奥:奥深い味","炒:玉ねぎを炒める","磨:スパイスを磨る","汗:汗をかく辛さ","溶:ルーが溶ける","混:スパイスを混ぜる","旨:旨み深い","秘:秘伝のレシピ"],"サッカー":["蹴:ボールを蹴る","球:丸いボール","網:ゴールネット","陣:陣地取り","走:走り回る","跳:ヘディング","競:競い合う","闘:闘志","俊:俊敏な動き","戦:戦術","勝:勝利","統:チームの統率"],"野球":["投:投球","打:打撃","塁:塁を走る","捕:捕球","守:守備","策:作戦","飛:飛球","滑:スライディング","伸:腕を伸ばす","狙:狙い球","渾:渾身の一投","弾:弾丸ライナー"],"柔道":["礼:礼節","投:投げ技","締:締め技","抑:抑え込み","捌:体を捌く","払:足払い","崩:体勢を崩す","捻:捻り技","極:関節を極める","礼:一礼から始まる","道:武道の道","袖:袖を掴む"],"マラソン":["耐:耐久力","継:継続","汗:汗をかく","完:完走","苦:苦しい中盤","呼:呼吸を整える","踏:大地を踏む","疾:疾走","孤:孤独な戦い","脚:脚力","執:執念","極:極限状態"],"スキー":["滑:滑走","斜:急斜面","冬:冬のスポーツ","粉:粉雪","飛:ジャンプ台から飛ぶ","疾:疾走","白:白銀の世界","彫:雪面を彫るように","磨:磨かれた技術","急:急降下","爽:爽快感","転:転倒"],"新幹線":["弾:弾丸列車","俊:俊足","振:振り子式","窓:窓から景色","静:静粛性","先:先頭車両","翼:翼のような形","隧:トンネルを抜ける","轟:走る音","滑:滑らかな走行","旅:旅の足","縦:日本縦断"],"飛行機":["翼:大きな翼","雲:雲の上","轟:轟音","昇:上昇","窓:窓から景色","国:国際線","浮:浮き上がる","揚:揚力","旋:旋回","着:着陸","轍:飛行機雲","遥:遥か彼方へ"],"ロケット":["噴:噴射","炎:炎を噴く","宙:宇宙へ","轟:轟音","鋭:鋭い機体","突:突き刺すように","貫:大気を貫く","振:振動","逃:重力を逃れる","脱:大気圏を脱する","挑:宇宙に挑む","孤:孤独な飛行"],"医者":["治:病を治す","聴:聴診器","命:命を救う","薬:薬を処方","診:診察する","縫:傷を縫う","徹:徹夜で手術","救:救命","鋭:鋭い目","冷:冷静な判断","誓:誓いを守る","献:患者に献身"],"消防士":["炎:炎と戦う","救:人命救助","危:危険な現場","放:放水する","煙:煙の中へ","勇:勇気","梯:梯子を登る","轟:轟音の中","破:扉を破る","命:命がけ","熱:熱い現場","献:献身的"],"探偵":["謎:謎を解く","推:推理","観:鋭い観察","証:証拠を集める","潜:潜入調査","影:影のように追う","暴:真実を暴く","洞:洞察力","煙:煙幕を張る","夜:夜に行動","尾:尾行する","迫:真相に迫る"],"侍":["刀:刀を持つ","忠:主君に忠義","切:切腹","武:武士道","礼:礼節","凛:凛とした立ち姿","誇:誇りを持つ","騎:馬に乗る","盾:盾となる","鍛:刀を鍛える","魂:刀に魂を込める","散:潔く散る"],"忍者":["隠:隠密行動","闇:闇に紛れる","術:忍術","影:影のように","俊:素早い動き","潜:潜伏する","遁:遁走術","縄:縄を使う","刃:手裏剣","翻:素早く翻る","欺:敵を欺く","幻:幻惑させる"],"海賊":["略:略奪","宝:宝探し","旗:海賊旗","荒:荒くれ者","嵐:嵐の海","帆:帆を張る","剣:剣を振る","眼:眼帯","呪:呪われた財宝","冒:冒険","刺:入れ墨","自:自由な航海"],"学校":["鐘:チャイム","門:校門","規:校則","育:教育","友:友達","試:試験","黒:黒板","鉛:鉛筆","机:机を並べる","蛍:蛍光灯","喧:賑やか","卒:卒業"],"神社":["鳥:鳥居","祀:神を祀る","縄:しめ縄","祈:祈り","参:参拝","御:御神体","幣:玉串","清:清め","依:神が依り宿る","森:鎮守の森","狐:お稲荷さん","響:鈴の音"],"城":["石:石垣","天:天守閣","堀:お堀","守:防衛","戦:戦の舞台","落:落城","威:威厳","歴:歴史の証人","雅:優雅な建物","風:風格","覇:覇者の象徴","攻:攻め落とす"],"温泉":["湯:温かい湯","癒:癒し","湧:湧き出る","硫:硫黄の香り","露:露天風呂","裸:裸で入浴","白:白い湯煙","治:療養","霧:湯煙が霧のよう","旅:旅の疲れを癒す","源:源泉","浸:湯に浸かる"],"愛":["温:温かい気持ち","深:深い絆","捧:捧げる心","慈:慈しむ","誓:誓い","永:永遠に","包:包み込む","盲:盲目的な","芽:芽生える","貫:貫き通す","育:育む","献:尽くす"],"夢":["叶:夢が叶う","遥:遥か彼方","眠:眠り","幻:幻のよう","追:追い続ける","描:夢を描く","壮:壮大な夢","儚:儚い夢","奔:夢に向かって奔走","抱:夢を抱く","破:夢が破れる","輝:輝く未来"],"希望":["光:希望の光","芽:芽が出る","先:先に続く道","灯:灯りをともす","開:道が開ける","萌:萌え出る","暁:暁のように","照:照らす","抱:希望を抱く","揺:揺るぎない","待:待ち望む","晴:晴れやかな"],"勇気":["挑:挑戦","克:克服","立:立ち向かう","鼓:鼓舞","奮:奮い立つ","貫:貫き通す","覚:覚悟を決める","突:突き進む","震:震える足で進む","燃:燃える闘志","砕:困難を砕く","敢:敢然と立ち向かう"],"花見":["散:花びらが散る","宴:宴会","酒:お酒を飲む","儚:儚い命","霞:霞がかかる","酔:酔いしれる","薄:薄いピンク","雅:雅な光景","敷:花びらが敷き詰まる","眺:眺める","揺:風に揺れる","誘:誘われる"],"花火":["夜:夜空に咲く","輝:輝く光","轟:轟音","散:散る美しさ","儚:儚い輝き","歓:歓声","彩:色彩豊か","玉:打ち上げ玉","映:水面に映る","夏:夏の風物詩","煙:煙が残る","弾:弾けるように"],"七夕":["織:織姫","彦:彦星","短:短冊","天:天の川","願:願いを込める","逢:年に一度逢う","笹:笹に飾る","星:星に願いを","渡:川を渡る","糸:機織りの糸","涙:雨は涙","彩:色とりどりの飾り"],"読書":["没:本に没入","想:想像の世界","静:静かに読む","頁:ページをめくる","染:心に染み入る","沈:物語に沈む","旅:本の中の旅","紙:紙の香り","啓:啓発される","睡:眠くなる","蛍:蛍の光で読む","積:積読"],"桜":["散:散る美しさ","儚:儚い命","淡:淡いピンク","宴:花見","霞:霞のような","吹:風に吹かれる","舞:花びらが舞う","染:桜色に染まる","惜:散るのが惜しい","薄:薄紅色","吹:桜吹雪","爛:爛漫と咲く"],"梅":["香:香りが良い","先:桜より先に咲く","凛:凛と咲く","寒:寒い中で咲く","実:梅の実","酸:梅干しの酸味","雪:雪の中で咲く","節:節分の頃","白:白梅","紅:紅梅","忍:寒さに忍耐","春:春を告げる"],"竹":["節:節がある","直:真っ直ぐ伸びる","剛:しなやかで強い","中:中が空洞","青:青々とした","割:割れやすい","刀:刀の素材","笛:竹笛","籠:竹かご","繁:繁茂する","伸:ぐんぐん伸びる","軽:軽くて強い"],"龍":["鱗:うろこ","天:天に昇る","雲:雲を操る","皇:皇帝の象徴","渦:渦を巻く","猛:猛々しい","飛:天を飛ぶ","爪:鋭い爪","巨:巨大な体","霊:霊験あらたか","轟:轟く声","威:威圧的な存在"],"鬼":["角:角がある","豆:豆で退治","鬼:恐ろしい","地:地獄の番人","力:怪力","猛:猛々しい","魂:魂を奪う","闇:闇から現れる","裂:裂けた口","追:追い払う","宿:宿る","凄:凄まじい"],"ドラゴン":["炎:炎を吐く","鱗:鱗の体","宝:宝を守る","猛:猛々しい","空:空を飛ぶ","巨:巨大","爪:鋭い爪","翼:大きな翼","轟:轟く声","魔:魔の存在","威:威圧的","覇:覇者"],"アニメ":["声:声優","感:感動","夢:夢のある世界","絵:絵が動く","泣:泣ける","笑:笑える","設:世界観の設定","萌:萌えるキャラ","熱:熱い展開","謎:謎が深まる","共:共感する","続:続きが気になる"],"落語":["笑:笑いを生む","語:語りの芸","扇:扇子一本","江:江戸の芸","師:師匠","高:高座","座:座って演じる","粋:粋な話","噺:お噺","間:絶妙な間","艶:艶笑話","師:師弟関係"],"歌舞伎":["華:華やかな衣装","伝:伝統芸能","男:男性が演じる","隈:隈取り","見:見得を切る","荒:荒事","柔:和事","幕:幕が開く","義:義太夫","揚:揚げ幕","絢:絢爛豪華","型:型の芸"],"着物":["絹:絹の生地","和:和の美","帯:帯を締める","染:染め物","袖:大きな袖","柄:美しい柄","結:帯を結ぶ","纏:体に纏う","艶:艶やかな","裾:裾を引く","衿:衿を合わせる","袂:袂を分かつ"],"浴衣":["夏:夏の装い","祭:夏祭りで着る","綿:綿素材","涼:涼しげ","帯:帯を結ぶ","鞋:下駄を履く","縁:縁台に腰掛ける","揺:裾が揺れる","涼:涼やか","花:花柄","艶:艶やか","宵:宵の祭り"]};
 const GENRE_DEFAULT={"自然・地形":[["峻","険しい自然"],["原","広大な原野"],["渓","渓谷の美"],["嶺","山の嶺"],["湧","湧き出る泉"]],"動物":[["獣","野生の獣"],["棲","棲み処"],["俊","俊敏な動物"],["雌","雌雄の違い"],["縄","縄張り"]],"食べ物":[["旨","旨味"],["膳","膳の上"],["炊","炊きたて"],["滋","滋養"],["箸","箸で食べる"]],"スポーツ":[["闘","闘志"],["俊","俊敏さ"],["競","競い合う"],["汗","汗をかく"],["勝","勝利"]],"乗り物":[["旅","旅の手段"],["轍","轍を残す"],["疾","疾走する"],["往","往来する"],["路","道を行く"]],"職業":[["誇","誇り"],["専","専門性"],["匠","匠の技"],["熟","熟練"],["献","社会への貢献"]],"場所・施設":[["集","人が集まる"],["賑","賑わう"],["往","往来する"],["栄","栄える"],["訪","訪れる"]],"感情・概念":[["魂","魂から"],["抱","胸に抱く"],["揺","揺れ動く"],["秘","秘めた感情"],["滲","滲み出る"]],"季節・行事":[["暦","暦の節目"],["宴","宴を催す"],["彩","彩り豊か"],["賑","賑わう"],["憩","憩いの場"]],"趣味・活動":[["熱","熱中する"],["没","没頭する"],["極","極める"],["磨","腕を磨く"],["興","興じる"]],"植物・花":[["咲","花が咲く"],["薫","薫り立つ"],["萌","萌え出る"],["繁","繁茂する"],["結","実を結ぶ"]],"テクノロジー":[["革","革新"],["精","精密"],["演","演算"],["繋","繋がる"],["拓","未来を拓く"]],"国・地域":[["風","風土"],["歴","歴史"],["誇","誇りある文化"],["訪","訪れたい"],["異","異文化"]],"偉人":[["功","功績"],["志","志"],["貫","信念を貫く"],["覚","覚悟"],["残","後世に残す"]],"神話・伝説":[["幻","幻の存在"],["霊","霊的な力"],["畏","畏怖"],["謎","謎めいた"],["異","異形の存在"]],"エンタメ・文化":[["感","感動"],["創","創造"],["華","華やか"],["熱","熱狂"],["魅","魅了する"]],"ファッション":[["装","装い"],["艶","艶やか"],["粋","粋な"],["彩","彩り"],["纏","身に纏う"]]};
 
 const SIMILAR_GROUPS=[['海','波','潮','浜','浦','洋','湾','渚'],['山','峰','岳','嶺','丘','坂','崖','谷'],['火','炎','燃','熱','煙','灼','焔','灯'],['水','川','河','流','泳','濡','潤','湿'],['空','天','雲','風','晴','霞'],['光','輝','煌','照','晴','明'],['暗','黒','闇','陰','影','暮','夜','深'],['速','疾','迅','急','猛','走','飛','翔'],['緑','草','葉','森','木','茂','萌','翠'],['白','雪','純','清','淡','霜','銀','氷'],['赤','紅','朱','緋','血','情'],['強','力','剛','猛','鉄','鋼','硬','頑'],['静','穏','和','平','安','寂','閑'],['古','旧','昔','歴','史','遺','老'],['新','革','創','未','先','初','若','芽'],['愛','恋','慈','情','絆','縁','想'],['喜','楽','嬉','幸','歓','笑','悦','満'],['悲','涙','哀','嘆','憂','苦','痛','沈'],['食','味','旨','香','甘','辛','苦','酸'],['技','術','巧','妙','精','熟','鍛','錬']];
 const GENERIC_KANJI=new Set(['技','感','創','伝','楽','夢','想','美','力','心','命','道','気','光','水','火','風','木','空','地','野','動','静','深','広','速','強','古','新','遠','高']);
 
+// お題ごとのAIのヒント。1行が1つのお題で「お題|漢字:理由,漢字:理由…」と書く。
+// お題に含まれる漢字(使用禁止の漢字)は入れない。
+const MORE_HINTS=`
+朝焼け|曙:夜明けの空,紅:空が紅く染まる,東:東の空,暁:暁の時間,昇:日が昇る前
+夕陽|沈:西に沈む,橙:橙色の空,西:西の空,暮:日が暮れる,茜:茜色に染まる
+彗星|尾:長い尾を引く,箒:ほうき星,周:周期的に戻る,宙:宇宙を旅する,氷:氷のかたまり
+オーロラ|極:極地で見える,幕:光の幕,北:北の空,揺:揺れる光,磁:磁場が生む光
+火山|噴:噴火する,溶:溶岩が流れる,灰:火山灰が降る,爆:爆発する,煙:煙が上がる
+草原|広:見わたすかぎり広い,牧:牧草地,緑:一面の緑,風:風が渡る,駆:馬が駆ける
+湖|淡:淡水がたまる,畔:湖畔,舟:舟を浮かべる,琵:琵琶湖,静:静かな水面
+島|孤:海に浮かぶ孤島,離:離れた土地,囲:海に囲まれる,浮:海に浮かぶ,渡:船で渡る
+洞窟|暗:中は真っ暗,穴:大きな穴,鍾:鍾乳石,探:探検する,蝙:蝙蝠がすむ
+ジャングル|密:密林,茂:木々が茂る,猿:猿がすむ,熱:熱帯の森,蔓:蔓が垂れる
+サバンナ|獅:獅子がすむ,乾:乾いた大地,象:象の群れ,草:広い草地,狩:狩りをする動物
+氷河|凍:凍った流れ,削:大地を削る,極:極地にある,巨:巨大なかたまり,溶:少しずつ溶ける
+珊瑚礁|潜:潜って見る,南:南の海,彩:色あざやか,魚:魚が集まる,透:透き通った海
+鷹|爪:鋭い爪,狩:狩りに使われる,鋭:鋭い目,翼:大きな翼,猛:猛禽の仲間
+鯉|池:池で泳ぐ,錦:錦鯉,滝:滝を登る,幟:五月の幟,鱗:鱗が光る
+蛍|光:お尻が光る,夏:夏の夜,川:きれいな川辺,儚:儚い命,舞:闇に舞う
+梟|夜:夜に動く,森:森にすむ,賢:賢者の象徴,首:首がよく回る,眼:大きな眼
+熊|蜜:蜂蜜が好き,眠:冬眠する,爪:大きな爪,鮭:鮭をとる,森:森にすむ
+狼|吠:遠吠え,群:群れで動く,牙:鋭い牙,月:月に向かって鳴く,灰:灰色の毛
+鹿|角:枝のような角,奈:奈良の公園,森:森にすむ,跳:軽く跳ねる,煎:せんべいを食べる
+馬|走:速く走る,乗:人が乗る,蹄:蹄の音,騎:騎手が乗る,鞍:鞍をつける
+牛|乳:乳をしぼる,角:二本の角,牧:牧場にいる,草:草を食べる,丼:丼になる
+豚|鼻:目立つ鼻,肥:よく太る,桃:桃色の体,真:真珠のことわざ,汁:汁物になる
+羊|毛:ふわふわの毛,眠:眠れない夜に数える,群:群れで動く,牧:牧場にいる,編:毛糸で編む
+蛇|毒:毒を持つものもいる,巻:とぐろを巻く,長:細長い体,脱:脱皮する,這:地面を這う
+亀|甲:甲羅,遅:歩みが遅い,寿:長寿の象徴,兎:兎と競走,万:万年生きる
+蛙|跳:よく跳ねる,田:田んぼで鳴く,雨:雨が好き,池:池に飛びこむ,鳴:合唱する
+蝶|花:花にとまる,舞:ひらひら舞う,羽:美しい羽,蜜:蜜を吸う,蛹:蛹から羽化
+鷲|翼:大きな翼,爪:鋭い爪,猛:猛禽の王,掴:獲物を掴む,嘴:曲がった嘴
+鶴|千:千羽折る,折:折り紙,恩:恩返しの昔話,寿:長寿の象徴,脚:細長い脚
+白鳥|湖:湖のバレエ,冬:冬に渡ってくる,醜:醜いあひるの子,優:優雅に泳ぐ,羽:真っ白な羽
+コアラ|豪:豪州にすむ,眠:一日中眠る,抱:木に抱きつく,袋:おなかの袋,葉:ユーカリの葉
+フラミンゴ|桃:桃色の羽,脚:一本脚で立つ,群:群れで暮らす,鳥:背の高い鳥,湖:湖に集まる
+チーター|速:陸上最速,斑:斑点の模様,駆:草原を駆ける,獣:しなやかな獣,追:獲物を追う
+ゴリラ|胸:胸をたたく,腕:太い腕,森:森にすむ,握:握力が強い,猿:大きな類人猿
+ペンギン|氷:氷の上を歩く,南:南極にいる,泳:泳ぎが得意,鳥:飛べない鳥,燕:燕尾服のような姿
+カメレオン|変:色が変わる,舌:長い舌,色:体の色,隠:景色に隠れる,眼:左右別に動く眼
+うどん|麺:太い麺,白:白い麺,讃:讃岐が有名,汁:だし汁,粉:小麦粉で作る
+そば|麺:細い麺,信:信州が有名,越:年越しに食べる,打:手で打つ,啜:啜って食べる
+おにぎり|握:手で握る,海:海苔を巻く,米:お米で作る,梅:梅干し入り,角:三角の形
+ピザ|窯:窯で焼く,伊:伊太利の料理,円:円い形,乳:乳製品がとろける,切:切り分ける
+ハンバーガー|挟:具を挟む,肉:肉のパテ,米:米国の定番,速:すぐ出てくる,麦:小麦のパン
+パスタ|麺:洋風の麺,伊:伊太利の料理,茹:塩で茹でる,巻:フォークで巻く,皿:皿に盛る
+たこ焼き|球:丸い球の形,阪:大阪の名物,鉄:鉄板で作る,串:串で返す,粉:粉もの
+お好み焼き|鉄:鉄板で作る,粉:粉もの,広:広島も有名,葉:キャベツの葉,返:へらで返す
+ケーキ|甘:甘いお菓子,祝:お祝いに食べる,苺:苺がのる,誕:誕生日の主役,層:スポンジの層
+アイスクリーム|冷:冷たい,溶:すぐ溶ける,夏:夏に食べたい,乳:牛乳から作る,舐:舐めて食べる
+チョコレート|苦:甘くて苦い,板:板の形,贈:二月に贈る,茶:茶色い,溶:口で溶ける
+プリン|卵:卵で作る,揺:ぷるぷる揺れる,黄:黄色い,匙:匙ですくう,蒸:蒸して作る
+バーベキュー|炭:炭で焼く,肉:肉を焼く,串:串に刺す,網:網にのせる,外:外で食べる
+クレープ|薄:薄い生地,包:具を包む,仏:仏蘭西生まれ,巻:くるりと巻く,原:原宿の名物
+タコス|辛:辛いソース,包:具を包む,墨:墨西哥の料理,折:二つに折る,豆:豆を入れる
+パエリア|米:米の料理,貝:貝をのせる,海:海の幸,西:西班牙の料理,鍋:平たい鍋
+マカロン|丸:丸くて小さい,彩:色とりどり,仏:仏蘭西のお菓子,挟:クリームを挟む,卵:卵白で作る
+ティラミス|苦:ほろ苦い,層:重なった層,伊:伊太利のお菓子,粉:ココアの粉,珈:珈琲がしみる
+バナナ|黄:黄色い皮,皮:皮をむく,猿:猿の好物,房:房になる,滑:皮で滑る
+ぶどう|房:房になる,紫:紫色の実,酒:お酒になる,粒:たくさんの粒,棚:棚で育てる
+いちご|赤:赤い実,種:表面に種,春:春が旬,狩:いちご狩り,甘:甘ずっぱい
+メロン|網:網目の模様,高:高級な果物,緑:緑の果肉,夕:夕張が有名,瓜:瓜の仲間
+マンゴー|南:南国の果物,宮:宮崎の名産,橙:橙色の果肉,熟:完熟が甘い,熱:熱帯で育つ
+バスケ|籠:籠にいれる,跳:高く跳ぶ,弾:球を弾ませる,背:背の高い選手,五:五人で戦う
+テニス|庭:庭球と書く,打:球を打つ,網:網をはさむ,黄:黄色い球,芝:芝のコート
+水泳|溺:溺れないように,速:速さを競う,潜:潜って進む,蝶:蝶の泳法,帽:帽子をかぶる
+剣道|竹:竹刀,面:面を打つ,胴:胴を打つ,武:武道のひとつ,籠:籠手をつける
+体操|回:くるくる回る,床:床の演技,柔:体が柔らかい,鉄:鉄棒,跳:跳馬
+サーフィン|波:波に乗る,板:板に立つ,海:海で楽しむ,乗:うまく乗る,潮:潮を読む
+ボクシング|拳:拳で戦う,殴:殴り合う,闘:闘う競技,倒:相手を倒す,減:減量する
+ゴルフ|穴:穴に入れる,芝:芝の上,球:小さな球,打:遠くへ打つ,風:風を読む
+卓球|台:台の上で打つ,網:網をはさむ,速:速い打ち合い,打:打ち返す,軽:軽い球
+陸上|走:走る競技,跳:跳ぶ競技,投:投げる競技,速:速さを競う,駅:駅伝もある
+相撲|土:土俵,力:力士,横:横綱,塩:塩をまく,押:押し出し
+スケートボード|板:板に乗る,滑:滑って進む,輪:車輪がつく,街:街で楽しむ,技:技を決める
+ラグビー|楕:楕円の球,組:スクラムを組む,押:押し合う,衝:激しい衝突,蹴:球を蹴る
+クライミング|登:壁を登る,壁:高い壁,岩:岩をつかむ,指:指の力,落:落ちないように
+バドミントン|羽:羽を打つ,網:網をはさむ,打:打ち合う,軽:軽いラケット,跳:跳んで打つ
+アーチェリー|弓:弓を引く,矢:矢を放つ,的:的をねらう,射:射る競技,狙:中心を狙う
+フィギュアスケート|氷:氷の上,舞:舞うように滑る,滑:滑る競技,回:四回転,衣:華やかな衣装
+トライアスロン|三:三つの種目,泳:まず泳ぐ,走:最後に走る,鉄:鉄人の競技,輪:自転車の二輪
+ボウリング|倒:ピンを倒す,転:球を転がす,重:重い球,十:十本のピン,溝:溝に落ちる
+スノーボード|雪:雪の上,板:板に乗る,滑:斜面を滑る,冬:冬の楽しみ,坂:坂を下る
+フェンシング|剣:細い剣,突:突いて攻める,面:面をかぶる,刺:刺して得点,仏:仏蘭西の用語
+ダーツ|矢:矢を投げる,的:丸い的,投:投げる遊び,刺:的に刺さる,狙:中心を狙う
+自転車|輪:二つの輪,漕:足で漕ぐ,鍵:鍵をかける,籠:前の籠,鈴:鈴を鳴らす
+帆船|風:風で進む,海:海を渡る,布:大きな布,航:航海する,賊:海賊が乗る
+熱気球|浮:空に浮く,空:空を漂う,籠:籠に乗る,炎:炎で温める,膨:大きく膨らむ
+馬車|姫:お姫様が乗る,蹄:蹄の音,御:御者が操る,引:引いて進む,南:南瓜が変身
+潜水艦|深:深い海,沈:海に沈む,密:密かに進む,海:海の中,鏡:潜望鏡
+バス|停:停留所,客:乗客,遠:遠足で乗る,路:路線を走る,券:整理券を取る
+タクシー|客:お客を乗せる,拾:道で拾う,料:料金メーター,手:手を挙げて止める,急:急ぐときに乗る
+バイク|輪:二輪,風:風を切る,轟:轟くエンジン音,免:免許がいる,倒:車体を倒して曲がる
+トラック|荷:荷物を運ぶ,運:運送する,積:積みこむ,配:配達する,大:大きな車体
+ヘリコプター|回:羽が回る,浮:空中に浮く,救:救助に使う,空:空を飛ぶ,羽:大きな羽
+電車|駅:駅に止まる,線:線路を走る,通:通勤に使う,満:満員になる,鉄:鉄道の乗り物
+宇宙船|星:星をめざす,無:無重力,飛:遠くへ飛ぶ,探:探査する,乗:乗組員
+ケーブルカー|坂:坂を登る,綱:綱で引く,山:山の乗り物,斜:斜面を進む,登:登るときに乗る
+モノレール|一:一本のレール,高:高いところを走る,吊:吊り下がる型もある,軌:一本の軌道,羽:羽田へ行く
+ゴンドラ|吊:吊り下げる,水:水の都を行く,舟:細長い舟,揺:ゆらゆら揺れる,漕:船頭が漕ぐ
+スペースシャトル|宙:宇宙へ行く,往:往復する,米:米国の機体,翼:翼がある,射:発射する
+リムジン|長:長い車体,豪:豪華な車,黒:黒いイメージ,富:富豪が乗る,迎:送り迎え
+料理人|包:包丁を使う,味:味を決める,厨:厨房で働く,板:板前,鍋:鍋をふるう
+大工|木:木を扱う,家:家を建てる,釘:釘を打つ,槌:金槌,鋸:鋸で切る
+警察官|逮:逮捕する,守:町を守る,銃:銃を持つ,犯:犯人を追う,交:交番にいる
+農家|畑:畑を耕す,米:米を作る,耕:土を耕す,収:収穫する,種:種をまく
+宇宙飛行士|星:星に近づく,無:無重力で働く,月:月に立つ,夢:子どもの夢,重:重い服を着る
+先生|教:教える人,校:学校にいる,黒:黒板に書く,授:授業をする,師:教師
+画家|筆:筆を持つ,絵:絵を描く,色:色を重ねる,描:描く仕事,展:個展を開く
+作家|本:本を書く,筆:執筆する,原:原稿,文:文を書く,締:締め切り
+弁護士|法:法律の専門家,裁:裁判に出る,訴:訴えを扱う,異:異議あり,証:証拠を示す
+看護師|病:病院で働く,白:白衣の姿,注:注射をする,患:患者を助ける,優:優しく支える
+漁師|海:海で働く,網:網を引く,船:船に乗る,魚:魚をとる,港:港に戻る
+俳優|演:演じる人,劇:劇に出る,映:映画に出る,役:役になりきる,台:台本を覚える
+騎士|剣:剣で戦う,鎧:鎧を着る,馬:馬に乗る,忠:忠誠を誓う,盾:盾を持つ
+パイロット|空:空の仕事,操:操縦する,飛:飛行機を飛ばす,翼:翼の仕事,機:機長
+デザイナー|図:図案を作る,色:色を選ぶ,案:案を出す,服:服を作る人もいる,美:美しく整える
+プログラマー|機:機械に命令する,打:キーを打つ,電:電脳の仕事,組:組み立てて作る,虫:虫（バグ）を直す
+シェフ|厨:厨房の主,帽:長い帽子,味:味を決める,皿:皿に盛る,洋:洋食を作る
+アニメーター|動:絵を動かす,描:たくさん描く,絵:絵の仕事,画:動画を作る,枚:何枚も描く
+ユーチューバー|映:映像を作る,配:配信する,録:録画する,再:再生される,登:登録を増やす
+フォトグラファー|撮:撮る人,写:写真の仕事,瞬:一瞬を切り取る,光:光を読む,像:像を残す
+病院|医:医者がいる,薬:薬をもらう,診:診察を受ける,治:治すところ,注:注射をする
+図書館|本:本がたくさん,静:静かにする,借:借りて読む,読:読むところ,棚:棚が並ぶ
+駅|電:電車が来る,切:切符を買う,改:改札を通る,待:待ち合わせ,弁:駅弁
+空港|飛:飛行機が飛ぶ,旅:旅の出発点,税:免税店,滑:滑走路,券:搭乗券
+寺|鐘:鐘をつく,僧:お坊さん,仏:仏像がある,京:京都に多い,禅:座禅を組む
+遊園地|観:観覧車,楽:楽しい場所,叫:絶叫マシン,乗:乗り物がいっぱい,券:入場券
+水族館|魚:魚を見る,槽:大きな水槽,鮫:鮫がいる,泳:泳ぐ姿を見る,青:青い光
+動物園|檻:檻の中,獣:獣を見る,象:象がいる,飼:飼育員,猿:猿山がある
+美術館|絵:絵を見る,展:展示する,彫:彫刻もある,静:静かに見る,額:額に入った絵
+映画館|暗:暗くなる,幕:大きな幕,座:座席に座る,券:券を買う,上:上映する
+スタジアム|球:球技をする,観:観客が集まる,応:応援する,歓:歓声が上がる,芝:芝が広がる
+コンビニ|便:便利なお店,店:どこにでもある店,夜:夜も明るい,弁:弁当を買う,買:気軽に買う
+プラネタリウム|星:星を見る,座:星座を知る,暗:暗い部屋,映:映し出す,丸:丸い天井
+カジノ|賭:賭ける場所,札:札を配る,運:運しだい,金:お金が動く,輪:回る輪
+スパ|湯:お湯につかる,癒:癒やされる,温:温まる,泡:泡のお風呂,肌:肌がつるつる
+マリーナ|船:船がとまる,港:小さな港,帆:帆が並ぶ,海:海のそば,泊:停泊する
+友情|仲:仲がいい,絆:強い絆,助:助け合う,信:信じ合う,握:握手する
+平和|鳩:鳩が象徴,戦:戦のない世界,安:安らかな日々,祈:祈る気持ち,穏:穏やか
+自由|鳥:鳥のように,解:解き放たれる,女:女神の像,翼:翼を広げる,縛:縛られない
+真実|嘘:嘘の反対,一:いつも一つ,明:明らかになる,暴:暴かれる,探:探しもとめる
+幸福|笑:笑顔になる,青:青い鳥,満:満たされる,四:四つ葉,喜:喜びがある
+孤独|一:ひとりきり,寂:寂しい,静:静かな部屋,離:人と離れる,影:自分の影だけ
+怒り|赤:顔が赤くなる,爆:爆発する,鬼:鬼の形相,叫:叫びたくなる,角:角が生える
+悲しみ|涙:涙が出る,泣:泣いてしまう,別:別れのとき,青:青い気持ち,雨:雨のような心
+喜び|笑:笑顔になる,跳:跳び上がる,万:万歳する,祝:祝いたくなる,満:満面の笑み
+恐怖|震:体が震える,叫:叫び声,霊:幽霊,闇:闇の中,逃:逃げたくなる
+感謝|礼:お礼を言う,恩:恩を感じる,母:母の日,頭:頭を下げる,有:有り難い
+誇り|胸:胸を張る,高:気高い,自:自信を持つ,旗:旗をかかげる,栄:栄光
+絆|結:結びつき,友:友とのつながり,家:家族,糸:赤い糸,深:深いつながり
+正義|悪:悪と戦う,味:味方,英:英雄,剣:剣と天秤,守:弱い者を守る
+勝利|金:金メダル,旗:旗をかかげる,拳:拳をあげる,冠:冠をかぶる,祝:みんなで祝う
+敗北|涙:涙をのむ,悔:悔しい,倒:倒れる,白:白旗をあげる,砂:甲子園の砂
+ノスタルジア|懐:懐かしい,昔:昔を思う,故:故郷,郷:郷愁,憶:記憶がよみがえる
+トラウマ|傷:心の傷,過:過去の出来事,怖:怖い記憶,忘:忘れられない,夢:悪い夢に見る
+カリスマ|魅:人を魅了する,導:人々を導く,崇:崇められる,憧:憧れの的,輝:輝く存在
+ユートピア|理:理想の国,郷:桃源郷,夢:夢の世界,楽:楽園,無:どこにも無い
+夏祭り|浴:浴衣を着る,屋:屋台が並ぶ,花:花火が上がる,踊:みんなで踊る,金:金魚すくい
+紅葉|秋:秋の景色,楓:楓の木,赤:赤く色づく,京:京都の名所,狩:見に行くことを狩りという
+お正月|餅:お餅を食べる,年:年の始まり,初:初詣,賀:年賀状,玉:お年玉
+クリスマス|聖:聖なる夜,贈:贈り物,雪:雪が似合う,鈴:鈴の音,樅:樅の木
+ハロウィン|菓:お菓子をもらう,仮:仮装する,魔:魔女,南:南瓜,秋:秋の行事
+誕生日|祝:祝う日,歳:歳をとる,贈:贈り物,蝋:蝋燭を吹き消す,年:年に一度
+卒業|別:別れの日,桜:桜の季節,証:証書をもらう,袴:袴を着る,涙:涙が出る
+結婚|指:指輪,誓:誓いの言葉,式:式をあげる,嫁:お嫁さん,白:白いドレス
+運動会|走:走る競争,紅:紅白に分かれる,綱:綱を引く,玉:玉を入れる,旗:旗を振る
+受験|勉:勉強する,合:合格をめざす,机:机に向かう,春:春を待つ,塾:塾に通う
+節分|豆:豆をまく,鬼:鬼は外,福:福は内,巻:恵方巻,投:投げつける
+お盆|墓:お墓参り,帰:故郷へ帰る,霊:霊を迎える,踊:みんなで踊る,夏:夏の行事
+バレンタイン|甘:甘いお菓子,恋:恋する日,贈:贈り物,告:告白する,渡:どきどきして渡す
+イースター|卵:卵を飾る,兎:兎が出てくる,復:復活を祝う,春:春のお祭り,彩:彩りをつける
+カーニバル|踊:踊り歩く,仮:仮面をつける,羽:羽の衣装,祭:にぎやかな祭,伯:伯剌西爾が有名
+音楽|歌:歌を歌う,聴:耳で聴く,譜:楽譜を読む,弾:楽器を弾く,奏:奏でる
+料理|味:味をつける,包:包丁で切る,鍋:鍋を使う,食:食べるために作る,煮:煮たり焼いたり
+睡眠|夢:夢を見る,夜:夜にする,枕:枕を使う,布:布団に入る,羊:羊を数える
+掃除|箒:箒で掃く,清:清潔にする,塵:塵を取る,拭:雑巾で拭く,片:片づける
+ゲーム|遊:遊ぶもの,勝:勝ち負けがある,画:画面を見る,押:ボタンを押す,敵:敵を倒す
+映画|幕:大きな幕,監:監督がいる,暗:暗い部屋で見る,券:券を買う,泣:感動して泣く
+写真|撮:撮るもの,笑:笑ってポーズ,瞬:一瞬を残す,枚:一枚二枚,思:思い出を残す
+踊り|舞:舞うこと,盆:盆の夜,曲:曲に合わせる,足:足を動かす,輪:輪になる
+釣り|魚:魚をねらう,竿:竿を持つ,糸:糸を垂らす,餌:餌をつける,待:じっと待つ
+登山|頂:頂上をめざす,岩:岩場を進む,汗:汗をかく,峰:峰を歩く,靴:専用の靴
+散歩|犬:犬と行く,道:道を行く,公:公園へ行く,朝:朝の日課,足:足で行く
+キャンプ|火:火を囲む,幕:テントの幕,星:星を見る,森:森で泊まる,泊:外に泊まる
+旅行|宿:宿に泊まる,荷:荷物をつめる,観:観光する,遠:遠くへ出かける,泉:温泉
+ガーデニング|花:花を植える,庭:庭でする,土:土をいじる,植:植えて育てる,咲:咲くのが楽しみ
+DIY|作:自分で作る,工:日曜大工,木:木を切る,釘:釘を打つ,自:自分の手で
+コスプレ|衣:衣装を着る,装:仮装する,変:変身する,撮:撮影する,役:役になりきる
+ボランティア|助:人を助ける,無:無償でする,善:善意の活動,災:災害の支援,奉:奉仕する
+ポッドキャスト|聴:耳で聴く,声:声を届ける,話:話を楽しむ,耳:耳だけで楽しむ,配:配信される
+アクアリウム|魚:魚を飼う,槽:水槽を眺める,草:水草を植える,飼:生き物を飼う,泡:泡が上がる
+バラ|棘:棘がある,赤:赤い花,愛:愛を伝える,香:いい香り,束:花束にする
+ひまわり|夏:夏に咲く,黄:黄色い花,種:種を食べる,背:背が高い,陽:太陽の方を向く
+チューリップ|赤:赤白黄色,蘭:オランダが有名,球:球根から育つ,春:春に咲く,並:並んで咲く
+蓮|池:池に咲く,泥:泥の中から咲く,仏:仏さまの花,根:根を食べる,葉:大きな葉
+松|針:針のような葉,盆:盆栽にする,竹:竹と梅と並ぶ,緑:一年中緑,正:正月に飾る
+朝顔|夏:夏休みに育てる,蔓:蔓が伸びる,咲:早い時間に咲く,種:種をとる,青:青い花
+菊|秋:秋に咲く,皇:皇室の紋,仏:仏壇に供える,弁:花弁が多い,刺:刺身にのっている
+藤|紫:紫の花,棚:棚から下がる,垂:垂れて咲く,房:房になって咲く,蔓:蔓が伸びる
+アジサイ|梅:梅雨に咲く,雨:雨が似合う,青:青い花,鎌:鎌倉が有名,蝸:蝸牛がいる
+コスモス|宙:宇宙と同じ名前,桃:桃色の花,風:風に揺れる,畑:畑一面に咲く,揺:やさしく揺れる
+ラベンダー|紫:紫の花,香:いい香り,富:富良野が有名,眠:眠りを助ける,畑:一面の畑
+サボテン|棘:棘だらけ,砂:砂漠に生える,乾:乾燥に強い,緑:緑の体,刺:触ると刺さる
+クローバー|四:四つ葉,幸:幸せを運ぶ,葉:三つの葉,緑:緑のじゅうたん,探:しゃがんで探す
+コンピュータ|計:計算する,電:電脳と書く,机:机の上にある,打:キーを打つ,算:計算が得意
+スマートフォン|電:電話もできる,指:指で触る,持:いつも持ち歩く,画:画面を見る,充:充電する
+ロボット|鉄:鉄の体,機:機械でできる,動:自分で動く,働:人の代わりに働く,腕:腕が動く
+人工知能|学:自分で学ぶ,賢:賢い機械,脳:脳のまね,機:機械が考える,答:質問に答える
+インターネット|網:世界をつなぐ網,繋:人を繋ぐ,検:検索する,世:世界中とつながる,報:情報があふれる
+テレビ|映:映像が映る,番:番組を見る,箱:昔は箱の形,局:放送局,居:居間にある
+カメラ|撮:撮る道具,写:写す道具,瞬:一瞬を残す,像:像を結ぶ,三:三脚にのせる
+時計|針:針が回る,刻:刻む,秒:一秒ごと,腕:腕につける,十:十二の数字
+冷蔵庫|食:食べ物を入れる,氷:氷ができる,台:台所にある,扉:扉を開ける,保:保存する
+洗濯機|服:服を入れる,回:ぐるぐる回る,泡:泡が立つ,干:あとで干す,汚:汚れを落とす
+ドローン|飛:飛ぶ機械,空:空から見る,撮:空中で撮る,羽:四つの羽,操:手元で操る
+衛星|宙:宇宙にある,回:地球を回る,月:月もその仲間,軌:軌道を行く,測:位置を測る
+ブロックチェーン|鎖:鎖のようにつながる,貨:仮想の通貨,暗:暗号を使う,連:連なる記録,録:記録を残す
+メタバース|仮:仮想の世界,界:もう一つの世界,装:装置をかぶる,集:集まって遊ぶ,身:自分の分身
+バーチャルリアリティ|仮:仮想の現実,眼:眼にかぶせる,没:没入する,現:現実のよう,覆:視界を覆う
+クラウド|雲:雲という意味,保:データを保存する,預:預けておく,網:網の向こう側,共:みんなで共有
+3Dプリンター|立:立体を作る,層:層を重ねる,型:型がいらない,造:物を造る,刷:立体に刷る
+スマートウォッチ|腕:腕につける,脈:脈を測る,時:時刻がわかる,歩:歩数を数える,健:健康を守る
+量子コンピュータ|速:けた違いに速い,粒:小さな粒の性質,算:計算する,冷:とても冷やす,重:重ね合わせ
+日本|桜:桜の国,和:和の心,島:島国,富:富士山がある,侍:侍の国
+中国|龍:龍の伝説,茶:お茶のふるさと,漢:漢字のふるさと,長:万里の長城,餃:餃子
+韓国|辛:辛い料理,焼:焼き肉,唐:唐辛子,隣:お隣の国,漬:白菜の漬物
+アメリカ|米:米国と書く,星:星の旗,自:自由の女神,州:五十の州,西:西部劇
+フランス|仏:仏国と書く,塔:エッフェル塔,芸:芸術の都,麺:長い麺麭（パン）,香:香水
+イギリス|英:英国と書く,紅:紅茶の国,女:女王がいた,霧:霧の都,紳:紳士の国
+ドイツ|独:独国と書く,麦:麦のお酒,城:美しい城,腸:腸詰め,壁:壁があった
+イタリア|伊:伊国と書く,靴:長靴の形,斜:斜めの塔,麺:麺料理,水:水の都
+スペイン|闘:闘牛,熱:情熱の国,踊:フラメンコ,西:西国と書く,牛:牛と戦う
+ブラジル|伯:伯国と書く,蹴:サッカーが強い,珈:珈琲の産地,踊:サンバを踊る,密:広い密林
+インド|印:印度と書く,象:象がいる,香:香辛料,数:数字の零が生まれた,牛:牛を大切にする
+エジプト|砂:砂漠がある,墓:王の墓,猫:猫を大切にした,角:四角錐の建物,河:長い河
+ロシア|露:露国と書く,寒:とても寒い,広:世界一広い,雪:雪が深い,熊:熊のイメージ
+カナダ|楓:楓の旗,加:加奈陀と書く,滝:大きな滝,蜜:甘い樹液の蜜,北:北の国
+オーストラリア|豪:豪州と書く,袋:袋を持つ動物,羊:羊が多い,南:南半球,岩:巨大な岩
+メキシコ|墨:墨国と書く,辛:辛い料理,帽:大きな帽子,仙:仙人掌,骨:骸骨のお祭り
+ギリシャ|神:神話の国,柱:柱の神殿,五:五輪のふるさと,白:白い町並み,哲:哲学
+北海道|雪:雪まつり,蟹:蟹がおいしい,寒:寒い土地,広:とても広い,乳:乳製品
+沖縄|海:青い海,南:南の島,琉:琉球,獅:獅子の置物,暑:一年中暖かい
+京都|寺:お寺が多い,舞:舞妓さん,古:古い町,金:金の寺,抹:抹茶
+トルコ|土:土耳古と書く,伸:伸びるアイス,絨:絨毯が有名,石:石の名前にもなる,橋:東西の橋渡し
+タイ|象:象が親しまれる,仏:仏教の国,辛:辛いスープ,笑:ほほえみの国,暑:暑い国
+ベトナム|越:越南と書く,麺:米の麺,傘:三角の傘のような帽子,米:米がよくとれる,輪:二輪車が多い
+ポルトガル|葡:葡国と書く,航:大航海時代,鉄:鉄砲を伝えた,糖:金平糖を伝えた,港:港町
+ノルウェー|鮭:鮭が有名,北:北欧の国,寒:寒い国,湾:深い湾,極:極光が見える
+ニュージーランド|羊:羊がとても多い,南:南半球,島:島の国,鳥:飛べない鳥,黒:黒いラグビー代表
+ペルー|遺:空中の遺跡,高:高い山,線:地上の線画,帝:インカ帝国,毛:アルパカの毛
+ケニア|走:長距離走が強い,獣:野生の獣,茶:紅茶の産地,草:広い草原,獅:獅子がいる
+伊藤博文|初:初代の総理,憲:憲法を作った,総:総理大臣,明:明治の人,札:お札の人だった
+坂本龍馬|土:土佐の人,船:船中八策,幕:幕末,同:薩長同盟,靴:靴をはいた志士
+織田信長|鳴:鳴かぬなら,寺:本能寺,炎:炎の中の最期,鉄:鉄砲を使った,尾:尾張の人
+豊臣秀吉|猿:あだ名は猿,農:農民の出といわれる,草:草履を温めた,城:大坂城,金:金の茶室
+徳川家康|江:江戸を開いた,狸:たぬきおやじ,待:鳴くまで待つ,幕:幕府を開いた,忍:じっと忍ぶ
+源頼朝|鎌:鎌倉,幕:幕府を開いた,武:武士の世,兄:義経の兄,将:征夷大将軍
+聖徳太子|札:昔のお札,十:十人の話を聞いた,和:和を大切に,法:憲法十七条,隋:隋に使いを送った
+紫式部|源:源氏の物語,恋:恋の物語,平:平安の人,書:物語を書いた,宮:宮中に仕えた
+夏目漱石|猫:猫が主人公,坊:坊っちゃん,札:千円札だった,文:文豪,心:こころ
+野口英世|札:千円札だった,菌:細菌の研究,黄:黄熱病,医:医学者,傷:手の火傷
+本田宗一郎|輪:二輪車,車:車を作った,技:技術者,夢:夢を語った,創:会社を創った
+ナポレオン|仏:仏国の皇帝,帝:皇帝になった,馬:馬に乗る絵,可:不可能はない,帽:独特な帽子
+シェイクスピア|劇:劇を書いた,悲:四大悲劇,英:英国の人,恋:ロミオの恋,台:舞台で演じられる
+ダ・ヴィンチ|笑:謎のほほえみ,絵:絵の天才,晩:最後の晩餐,発:発明もした,鏡:鏡文字
+アインシュタイン|舌:舌を出した写真,相:相対性理論,光:光の速さ,髪:もじゃもじゃの髪,脳:天才の脳
+モーツァルト|曲:曲を作った,神:神童,笛:魔笛,奏:奏でる人,鍵:鍵盤の名手
+ベートーベン|運:運命,耳:耳が聞こえない,月:月光,九:第九,髪:乱れた髪
+ニュートン|落:落ちるりんご,引:万有引力,果:木の果実,力:力の法則,英:英国の人
+ガリレオ|星:星を観察した,望:望遠鏡,動:それでも動く,裁:裁判にかけられた,伊:伊国の人
+マザー・テレサ|愛:愛の人,貧:貧しい人を助けた,母:マザーは母,修:修道女,印:印度で活動した
+チャーチル|英:英国の首相,戦:大戦の指導者,葉:葉巻,勝:勝利のサイン,演:名演説
+ガンジー|印:印度の父,塩:塩の行進,非:非暴力,糸:糸車を回す,独:独立に導いた
+マリー・キュリー|放:放射線,賞:二度の受賞,女:女性の科学者,元:元素を発見,研:研究に生きた
+スティーブ・ジョブズ|林:林檎の会社,黒:黒い服,電:電話を変えた,創:会社を創った,米:米国の人
+ピカソ|画:画家,青:青の時代,角:角ばった顔,奇:奇抜な絵,描:たくさん描いた
+マイケル・ジャクソン|踊:踊りの名手,月:月面歩行,歌:歌手,帽:黒い帽子,米:米国のスター
+チャップリン|笑:喜劇王,杖:杖を持つ,髭:ちょび髭,帽:丸い帽子,黙:無声映画
+天狗|鼻:長い鼻,赤:赤い顔,山:山にすむ,扇:羽の扇,飛:空を飛ぶ
+河童|皿:頭の皿,川:川にすむ,瓜:胡瓜が好き,緑:緑の体,泳:泳ぎがうまい
+人魚|姫:姫の物語,泡:泡になる,海:海にすむ,尾:尾びれがある,歌:美しい歌声
+妖精|羽:小さな羽,小:小さな体,粉:魔法の粉,森:森にいる,飛:飛びまわる
+ユニコーン|角:一本の角,馬:馬に似ている,一:角は一本,白:白い体,幻:幻の生き物
+ゾンビ|死:死からよみがえる,腐:体が腐る,噛:噛まれるとうつる,墓:墓から出る,群:群れで来る
+バンパイア|血:血を吸う,牙:鋭い牙,夜:夜に動く,棺:棺で眠る,蝙:蝙蝠になる
+狼男|月:月を見ると変身,変:変身する,満:満月の夜,毛:毛が生える,吠:遠吠え
+鳳凰|鳥:伝説の鳥,金:金閣の屋根,札:一万円札の裏,瑞:めでたい瑞獣,羽:美しい羽
+フェニックス|炎:炎に包まれる,鳥:伝説の鳥,死:死なない,蘇:灰から蘇る,灰:灰から生まれる
+ケルベロス|犬:犬の怪物,三:三つの頭,門:門を守る,獄:地獄の番犬,番:番をする
+メデューサ|蛇:髪が蛇,石:石に変える,髪:恐ろしい髪,眼:眼を見てはいけない,女:女の怪物
+妖怪|化:化けて出る,夜:夜に現れる,傘:傘のおばけ,鬼:鬼も仲間,驚:人を驚かす
+雪女|冷:冷たい息,白:白い着物,凍:凍らせる,冬:冬に現れる,息:息を吹きかける
+座敷童|福:福を呼ぶ,家:家にすみつく,子:子どもの姿,宿:出ると噂の宿,幸:幸せを運ぶ
+マンガ|描:描いて作る,読:読んで楽しむ,巻:一巻二巻,吹:吹き出し,週:週刊の雑誌
+ドラマ|演:演じる,話:全十話,泣:見て泣く,役:役者が出る,恋:恋の話も多い
+ミュージカル|歌:歌いながら演じる,劇:歌の劇,踊:踊りもある,舞:舞台でする,幕:幕が上がる
+コンサート|曲:曲を聴く,奏:演奏する,席:席に座る,拍:拍手を送る,歌:歌を聴く
+ライブ|生:生の音,叫:一緒に叫ぶ,熱:熱気がすごい,歌:歌を聴く,客:客と一体になる
+ポップス|歌:歌う曲,流:流行の歌,曲:親しみやすい曲,軽:軽やかな音,若:若者が聴く
+ジャズ|黒:黒人音楽から生まれた,即:即興で演奏する,管:管楽器,夜:夜が似合う,酒:お酒と楽しむ
+クラシック|古:古くからある,指:指揮者がいる,奏:演奏会,静:静かに聴く,弦:弦楽器
+ヒップホップ|踊:踊りの一つ,韻:韻を踏む,街:街から生まれた,語:語るように歌う,帽:帽子をかぶる
+ロック|岩:岩という意味,叫:叫ぶ歌,激:激しい音,弦:弦をかき鳴らす,革:革の上着
+バレエ|舞:舞台で舞う,爪:爪先で立つ,湖:白鳥の湖,柔:体が柔らかい,優:優雅に踊る
+サーカス|玉:玉に乗る,綱:綱を渡る,象:象が芸をする,輪:火の輪,芸:驚きの芸
+茶道|抹:抹茶,碗:お碗を回す,和:和室でする,苦:苦い味,庵:小さな庵
+書道|筆:筆を使う,墨:墨をする,紙:白い紙,黒:黒い文字,硯:硯を使う
+俳句|五:五七五,季:季語を入れる,詠:心を詠む,蛙:古池の蛙,短:短い詩
+フラダンス|島:南の島,腰:腰を動かす,花:花の首飾り,揺:ゆったり揺れる,南:南国の踊り
+ブレイクダンス|回:頭で回る,床:床で踊る,逆:逆立ちする,激:激しい動き,街:街で生まれた
+ヨガ|伸:体を伸ばす,呼:呼吸を整える,柔:体が柔らかくなる,印:印度生まれ,瞑:瞑想する
+スーツ|背:背広,仕:仕事で着る,紳:紳士の服,襟:襟を正す,社:会社で着る
+ドレス|姫:お姫様の服,裾:長い裾,華:華やかな服,嫁:花嫁が着る,舞:舞踏会で着る
+デニム|青:青い布,丈:丈夫な布,藍:藍色に染める,岡:岡山が有名,破:破れてもおしゃれ
+スニーカー|靴:歩きやすい靴,走:走りやすい,紐:紐を結ぶ,足:足にはく,軽:軽い
+ハイヒール|高:かかとが高い,靴:女性の靴,痛:足が痛くなる,赤:赤いものが印象的,音:こつこつ鳴る音
+サングラス|黒:黒いレンズ,眼:眼を守る,眩:眩しいときに,夏:夏に使う,隠:顔を隠す
+マフラー|首:首に巻く,巻:くるくる巻く,冬:冬に使う,編:毛糸で編む,暖:暖かい
+ネクタイ|首:首にしめる,締:きゅっと締める,父:父の日に贈る,結:結び方がある,紳:紳士の身だしなみ
+ベレー帽|画:画家のイメージ,頭:頭にのせる,丸:丸い形,漫:漫画家のイメージ,傾:少し傾ける
+ビキニ|泳:泳ぐときの服,夏:夏に着る,海:海で着る,浜:浜辺で着る,二:二つに分かれる
+パーカー|頭:頭にかぶれる,紐:紐がついている,楽:楽に着られる,袋:前に袋のポケット,被:すっぽり被る
+トレンチコート|秋:秋に着る,探:探偵のイメージ,長:長い上着,襟:襟を立てる,軍:軍の服が始まり
+タキシード|黒:黒い礼服,婿:花婿が着る,蝶:蝶の形のタイ,式:式で着る,夜:夜の正装
+振袖|成:成人式で着る,和:和服,長:長いたもと,華:華やかな柄,娘:娘の晴れ着
+`;
+MORE_HINTS.trim().split('\n').forEach(line=>{const [topic,list]=line.split('|');BOT_DICT[topic]=list.split(',');});
 function getSimilarBlocked(usedKanjis){const blocked=new Set();usedKanjis.forEach(k=>{SIMILAR_GROUPS.forEach(g=>{if(g.includes(k))g.forEach(m=>blocked.add(m));});});return blocked;}
 function scoreCandidate(kanji,entry){let score=10;if(GENERIC_KANJI.has(kanji))score-=4;if(entry.w.length<=2)score+=2;return score;}
 function botPickKanji(entry,usedKanjis){const forbidden=getForbiddenChars(entry);const hardBlock=new Set([...forbidden,...usedKanjis]);const softBlock=getSimilarBlocked(usedKanjis);const de=BOT_DICT[entry.w];if(de){const all=de.map(s=>{const[k,r]=s.split(':');return{kanji:k,reason:r};});const strict=all.filter(c=>!hardBlock.has(c.kanji)&&!softBlock.has(c.kanji));if(strict.length>0){const scored=strict.map(c=>({...c,score:scoreCandidate(c.kanji,entry)}));const total=scored.reduce((s,c)=>s+c.score,0);let rand=Math.random()*total;for(const c of scored){rand-=c.score;if(rand<=0)return{kanji:c.kanji,reason:c.reason};}return{kanji:scored[0].kanji,reason:scored[0].reason};}const loose=all.filter(c=>!hardBlock.has(c.kanji));if(loose.length>0){const scored=loose.map(c=>({...c,score:scoreCandidate(c.kanji,entry)}));const total=scored.reduce((s,c)=>s+c.score,0);let rand=Math.random()*total;for(const c of scored){rand-=c.score;if(rand<=0)return{kanji:c.kanji,reason:c.reason};}return{kanji:scored[0].kanji,reason:scored[0].reason};}}const gd=GENRE_DEFAULT[entry.genre]||[];const gdStrict=gd.filter(([k])=>!hardBlock.has(k)&&!softBlock.has(k)&&!GENERIC_KANJI.has(k));if(gdStrict.length>0){const p=gdStrict[Math.floor(Math.random()*gdStrict.length)];return{kanji:p[0],reason:p[1]};}const gdLoose=gd.filter(([k])=>!hardBlock.has(k));if(gdLoose.length>0){const p=gdLoose[Math.floor(Math.random()*gdLoose.length)];return{kanji:p[0],reason:p[1]};}const l=['輝','穏','遥','縁','響','幻','奥','煌','秘','澄','雄','峻','誉','慈','翔','尊','艶','妙','雅','粋'];return{kanji:l.find(c=>!hardBlock.has(c))||'志',reason:'お題から連想'};}
@@ -589,6 +948,12 @@ const BOT_NAMES=['AIくん','AIちゃん'];
 let selectedGenres=new Set(GENRE_LABELS),humanPlayers=[],playerPlaceholders=[],botCount=0,roundIndex=0;
 let firstAnswererIdx=0;
 let correctCount=0,streakCount=0;
+let endMode='lap',roundNo=1,records=[]; // endMode: 'lap'=全員1回ずつ / 'free'=ずっと続ける
+const usedTopics=new Set(); // 一度出たお題。全部出るまで同じお題は出さない
+let flipWait=null,paperWait=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calmMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isLastRound=()=>endMode==='lap'&&roundNo>=humanPlayers.length;
 let currentEntry=null,hints=[],currentHintIdx=0;
 let timerMax=60,hintTimerMax=30,timerLeft=60,hintTimerLeft=30;
 let timerInterval=null,hintTimerInterval=null,passNextFn=null,currentQs=[];
@@ -600,47 +965,162 @@ const BOT_ICON_BODY='<line x1="190" y1="40" x2="190" y2="22" stroke="#5B6168" st
 function botIconSVG(w){const h=Math.round(w*145/164);return `<svg viewBox="108 5 164 145" width="${w}" height="${h}" style="vertical-align:middle;display:inline-block;">${BOT_ICON_BODY}</svg>`;}
 function getKanjiChars(str){return[...str].filter(c=>isKanji(c));}
 function getForbiddenChars(entry){const extra=entry.fk?getKanjiChars(entry.fk):[];return[...new Set([...getKanjiChars(entry.w),...extra])];}
-function showScreen(id){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');const h=document.getElementById('hanko');h.style.opacity=id==='s-title'?'0.75':'0.35';window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));setTimeout(()=>window.scrollTo(0,0),50);}
-function topicDisplayHTML(entry,size='28px'){const{w,r}=entry,hasK=[...w].some(c=>isKanji(c));if(hasK&&r)return`<div class="topic-ruby-wrap"><span class="topic-ruby-rt">${r}</span><span style="font-size:${size};font-weight:700;color:var(--text-primary);letter-spacing:2px;">${w}</span></div>`;return`<span style="font-size:${size};font-weight:700;color:var(--text-primary);letter-spacing:2px;">${w}</span>`;}
-function buildGenreGrid(){const g=document.getElementById('genre-grid');g.innerHTML='';GENRE_LABELS.forEach(gl=>{const s=selectedGenres.has(gl),b=document.createElement('button');b.className='genre-btn'+(s?' selected':'');b.innerHTML=`<span class="check-icon">✓</span><span>${gl}</span>`;b.onclick=()=>{if(selectedGenres.has(gl)){if(selectedGenres.size>1)selectedGenres.delete(gl);}else selectedGenres.add(gl);buildGenreGrid();updateGenreAllBtn();};g.appendChild(b);});}
-function buildFirstAnswererGrid(){const g=document.getElementById('first-answerer-grid');g.innerHTML='';if(firstAnswererIdx>=humanPlayers.length)firstAnswererIdx=0;humanPlayers.forEach((name,idx)=>{const s=idx===firstAnswererIdx,b=document.createElement('button');b.className='genre-btn answerer-btn'+(s?' selected':'');b.innerHTML=`<span class="check-icon">✓</span><span>${name}</span>`;b.onclick=()=>{firstAnswererIdx=idx;buildFirstAnswererGrid();};g.appendChild(b);});}
-function updateGenreAllBtn(){document.getElementById('btn-genre-all').textContent=selectedGenres.size===GENRE_LABELS.length?'すべて解除':'すべて選択';}
-function toggleAllGenres(){selectedGenres=selectedGenres.size===GENRE_LABELS.length?new Set([GENRE_LABELS[0]]):new Set(GENRE_LABELS);buildGenreGrid();updateGenreAllBtn();}
-function openSoloModal(){const g=document.getElementById('solo-genre-grid');g.innerHTML='';GENRE_LABELS.forEach(gl=>{const b=document.createElement('button');b.className='solo-genre-btn';b.textContent=gl;b.onclick=()=>{selectedGenres=new Set([gl]);buildGenreGrid();updateGenreAllBtn();closeSoloModal();};g.appendChild(b);});document.getElementById('solo-modal').classList.add('open');}
-function closeSoloModal(){document.getElementById('solo-modal').classList.remove('open');}
-function handleModalClick(e){if(e.target===document.getElementById('solo-modal'))closeSoloModal();}
-function pickEntry(){const pool=[];selectedGenres.forEach(g=>{if(ALL_TOPICS[g])ALL_TOPICS[g].forEach(e=>pool.push({...e,genre:g}));});return pool[Math.floor(Math.random()*pool.length)];}
-function initPlayers(){humanPlayers=['','']; playerPlaceholders=['プレイヤー1','プレイヤー2'];botCount=0;renderPlayerList();renderBotList();buildGenreGrid();updateGenreAllBtn();}
-function renderPlayerList(){const el=document.getElementById('player-list');el.innerHTML='';humanPlayers.forEach((n,i)=>{const ph=playerPlaceholders[i]||('プレイヤー'+(i+1));const c=AV_COLORS[i%AV_COLORS.length],r=document.createElement('div');r.className='player-row';r.innerHTML=`<div class="player-avatar" style="width:36px;height:36px;background:${c.bg};color:${c.fg};font-size:13px;border:1px solid ${c.fg}33;">${(n||ph)[0]||'?'}</div><input class="player-name-input" value="${n}" maxlength="10" placeholder="${ph}" oninput="humanPlayers[${i}]=this.value;this.previousElementSibling.textContent=(this.value||this.placeholder)[0]||'?';"/>`;el.appendChild(r);});document.getElementById('btn-remove').disabled=humanPlayers.length<=2;document.getElementById('btn-add').disabled=humanPlayers.length>=6;document.getElementById('player-count-display').textContent=humanPlayers.length;}
+function showScreen(id){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');const h=document.getElementById('hanko');h.style.opacity=id==='s-title'?'0.75':'0';clearPaper();document.getElementById('app').scrollTop=0;if(window.scrollY)window.scrollTo(0,0);}
+function topicDisplayHTML(entry,size='28px'){const{w,r}=entry;if(w.length>8)size='23px';const hasK=[...w].some(c=>isKanji(c));if(hasK&&r)return`<div class="topic-ruby-wrap"><span class="topic-ruby-rt">${r}</span><span style="font-size:${size};font-weight:700;color:var(--text-primary);letter-spacing:2px;">${w}</span></div>`;return`<span style="font-size:${size};font-weight:700;color:var(--text-primary);letter-spacing:2px;">${w}</span>`;}
+// 設定画面では17の細かいジャンルを6つにまとめて見せる。回答中のヒントには細かいジャンルを使う
+const GENRE_GROUPS=[
+  {name:'生き物・自然',about:'動物、草花、地形',genres:['動物','植物・花','自然・地形']},
+  {name:'食べ物',about:'料理、お菓子、果物',genres:['食べ物']},
+  {name:'遊び・スポーツ',about:'趣味、映画や音楽も',genres:['スポーツ','趣味・活動','エンタメ・文化']},
+  {name:'街・仕事',about:'場所、乗り物、職業',genres:['場所・施設','乗り物','職業']},
+  {name:'暮らし・気持ち',about:'行事、服、機械、感情',genres:['季節・行事','ファッション','テクノロジー','感情・概念']},
+  {name:'世界・人物',about:'国、偉人、伝説',genres:['国・地域','偉人','神話・伝説']}
+];
+let selectedGroups=new Set(); // 空なら「ぜんぶ」
+function setGroups(next){
+  selectedGroups=next.size===GENRE_GROUPS.length?new Set():next;
+  const on=selectedGroups.size?GENRE_GROUPS.filter(g=>selectedGroups.has(g.name)):GENRE_GROUPS;
+  selectedGenres=new Set(on.flatMap(g=>g.genres));
+  buildGenreGrid();
+}
+function buildGenreGrid(){
+  const g=document.getElementById('genre-grid');g.innerHTML='';
+  const add=(name,about,on,cls,click)=>{
+    const b=document.createElement('button');
+    b.className='genre-btn group-btn '+cls+(on?' selected':'');
+    b.setAttribute('aria-pressed',on);
+    b.innerHTML=`<span class="group-name"><span class="check-icon">✓</span>${name}</span><span class="group-about">${about}</span>`;
+    b.onclick=click;g.appendChild(b);
+  };
+  add('ぜんぶ','すべてのジャンルから出題',!selectedGroups.size,'wide',()=>setGroups(new Set()));
+  GENRE_GROUPS.forEach(({name,about})=>add(name,about,selectedGroups.has(name),'',()=>{
+    const next=new Set(selectedGroups);
+    next.has(name)?next.delete(name):next.add(name);
+    setGroups(next);
+  }));
+}
+function buildFirstAnswererGrid(){const g=document.getElementById('first-answerer-grid');g.innerHTML='';if(firstAnswererIdx>=humanPlayers.length)firstAnswererIdx=0;humanPlayers.forEach((name,idx)=>{const s=idx===firstAnswererIdx,b=document.createElement('button');b.className='genre-btn answerer-btn'+(s?' selected':'');b.innerHTML=`<span class="check-icon">✓</span><span>${esc(name)}</span>`;b.onclick=()=>{firstAnswererIdx=idx;buildFirstAnswererGrid();};g.appendChild(b);});}
+function pickEntry(){
+  const pool=[];
+  selectedGenres.forEach(g=>{if(ALL_TOPICS[g])ALL_TOPICS[g].forEach(e=>pool.push({...e,genre:g}));});
+  let fresh=pool.filter(e=>!usedTopics.has(e.w));
+  if(!fresh.length){ // 選んだジャンルを出しきったら、最初から出し直す
+    pool.forEach(e=>usedTopics.delete(e.w));
+    fresh=pool.filter(e=>!currentEntry||e.w!==currentEntry.w);
+  }
+  const picked=fresh[Math.floor(Math.random()*fresh.length)];
+  usedTopics.add(picked.w);
+  return picked;
+}
+function buildEndModeGrid(){
+  const g=document.getElementById('end-mode-grid');g.innerHTML='';
+  [['lap','全員1回ずつ'],['free','ずっと続ける']].forEach(([mode,label])=>{
+    const b=document.createElement('button');
+    b.className='genre-btn'+(endMode===mode?' selected':'');
+    b.setAttribute('aria-pressed',endMode===mode);
+    b.innerHTML=`<span class="check-icon">✓</span><span>${label}</span>`;
+    b.onclick=()=>{endMode=mode;buildEndModeGrid();};
+    g.appendChild(b);
+  });
+  document.getElementById('end-mode-desc').textContent=endMode==='lap'?'全員が1回ずつ回答したら、最終結果が出ます。':'終わりを決めずに、好きなだけ遊べます。';
+}
+function initPlayers(){humanPlayers=['','']; playerPlaceholders=['プレイヤー1','プレイヤー2'];botCount=0;renderPlayerList();renderBotList();buildGenreGrid();buildEndModeGrid();}
+function renderPlayerList(){const el=document.getElementById('player-list');el.innerHTML='';humanPlayers.forEach((n,i)=>{const ph=playerPlaceholders[i]||('プレイヤー'+(i+1));const c=AV_COLORS[i%AV_COLORS.length],r=document.createElement('div');r.className='player-row';r.innerHTML=`<div class="player-avatar" style="width:36px;height:36px;background:${c.bg};color:${c.fg};font-size:13px;border:1px solid ${c.fg}33;">${esc((n||ph)[0]||'?')}</div><input class="player-name-input" value="${esc(n)}" maxlength="10" placeholder="${ph}" oninput="humanPlayers[${i}]=this.value;this.previousElementSibling.textContent=(this.value||this.placeholder)[0]||'?';"/>`;el.appendChild(r);});document.getElementById('btn-remove').disabled=humanPlayers.length<=2;document.getElementById('btn-add').disabled=humanPlayers.length>=6;document.getElementById('player-count-display').textContent=humanPlayers.length;}
 function addPlayer(){if(humanPlayers.length>=6)return;humanPlayers.push('');playerPlaceholders.push('プレイヤー'+(humanPlayers.length));renderPlayerList();}
 function removePlayer(){if(humanPlayers.length<=2)return;humanPlayers.pop();playerPlaceholders.pop();renderPlayerList();}
 function goToGameSettings(){const inputs=document.querySelectorAll('.player-name-input');humanPlayers=Array.from(inputs).map((i,idx)=>i.value.trim()||i.placeholder||('プレイヤー'+(idx+1)));buildFirstAnswererGrid();showScreen('s-setup-game');}
 function renderBotList(){const el=document.getElementById('bot-list');el.innerHTML='';for(let b=0;b<botCount;b++){const r=document.createElement('div');r.className='player-row';r.innerHTML=`<div class="player-avatar" style="width:36px;height:36px;background:#DCB8F0;border:1px solid #A855D644;">${botIconSVG(26)}</div><span style="flex:1;font-size:14px;color:var(--text-primary);padding:0 12px;">${BOT_NAMES[b]}</span><span class="badge badge-bot">AI出題者</span>`;el.appendChild(r);}document.getElementById('btn-add-bot').disabled=botCount>=2;document.getElementById('btn-remove-bot').disabled=botCount<=0;}
 function addBot(){if(botCount>=2)return;botCount++;renderBotList();}
 function removeBot(){if(botCount<=0)return;botCount--;renderBotList();}
-function startGame(){timerMax=parseInt(document.getElementById('timer-slider').value);hintTimerMax=parseInt(document.getElementById('hint-timer-slider').value);roundIndex=firstAnswererIdx;correctCount=0;streakCount=0;newRound();}
+function startGame(){timerMax=parseInt(document.getElementById('timer-slider').value);hintTimerMax=parseInt(document.getElementById('hint-timer-slider').value);roundIndex=firstAnswererIdx;roundNo=1;records=[];correctCount=0;streakCount=0;newRound();}
 function newRound(){currentEntry=pickEntry();hints=[];currentHintIdx=0;currentQs=questioners();showRoundStart();}
-function showRoundStart(){showScreen('s-round-start');document.getElementById('rs-round-label').textContent=`ラウンド ${roundIndex+1}`;const ai=answererIndex(),an=humanPlayers[ai],c=AV_COLORS[ai%AV_COLORS.length];document.getElementById('rs-answerer').innerHTML=`<div class="player-avatar" style="width:40px;height:40px;background:${c.bg};color:${c.fg};font-size:15px;border:1px solid ${c.fg}44;">${an[0]||'?'}</div><div><p style="font-size:15px;font-weight:600;color:var(--text-primary);margin:0;">${an}</p><span class="badge badge-warning" style="margin-top:4px;">回答者</span></div>`;const qEl=document.getElementById('rs-questioners');qEl.innerHTML='';currentQs.forEach((q,o)=>{const r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--card-border);';const av=q.isBot?`<div class="player-avatar" style="width:32px;height:32px;background:#DCB8F0;border:1px solid #A855D644;">${botIconSVG(23)}</div>`:(()=>{const c2=AV_COLORS[(q.playerIdx||0)%AV_COLORS.length];return`<div class="player-avatar" style="width:32px;height:32px;background:${c2.bg};color:${c2.fg};font-size:12px;border:1px solid ${c2.fg}33;">${q.name[0]||'?'}</div>`;})();const ba=q.isBot?`<span class="badge badge-bot" style="margin-left:auto;">AI bot</span>`:`<span class="badge badge-info" style="margin-left:auto;">出題者</span>`;r.innerHTML=`<span style="font-size:12px;color:var(--text-muted);min-width:18px;text-align:center;">${o+1}</span>${av}<span style="font-size:14px;color:var(--text-primary);">${q.name}</span>${ba}`;qEl.appendChild(r);});}
+function showRoundStart(){showScreen('s-round-start');document.getElementById('rs-round-label').textContent=endMode==='lap'?`ラウンド ${roundNo} / ${humanPlayers.length}`:`ラウンド ${roundNo}`;const ai=answererIndex(),an=humanPlayers[ai],c=AV_COLORS[ai%AV_COLORS.length];document.getElementById('rs-answerer').innerHTML=`<div class="player-avatar" style="width:40px;height:40px;background:${c.bg};color:${c.fg};font-size:15px;border:1px solid ${c.fg}44;">${esc(an[0]||'?')}</div><div><p style="font-size:15px;font-weight:600;color:var(--text-primary);margin:0;">${esc(an)}</p><span class="badge badge-warning" style="margin-top:4px;">回答者</span></div>`;const qEl=document.getElementById('rs-questioners');qEl.innerHTML='';currentQs.forEach((q,o)=>{const r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--card-border);';const av=q.isBot?`<div class="player-avatar" style="width:32px;height:32px;background:#DCB8F0;border:1px solid #A855D644;">${botIconSVG(23)}</div>`:(()=>{const c2=AV_COLORS[(q.playerIdx||0)%AV_COLORS.length];return`<div class="player-avatar" style="width:32px;height:32px;background:${c2.bg};color:${c2.fg};font-size:13px;border:1px solid ${c2.fg}33;">${esc(q.name[0]||'?')}</div>`;})();const ba=q.isBot?`<span class="badge badge-bot" style="margin-left:auto;">AI bot</span>`:`<span class="badge badge-info" style="margin-left:auto;">出題者</span>`;r.innerHTML=`<span style="font-size:13px;color:var(--text-muted);min-width:18px;text-align:center;">${o+1}</span>${av}<span style="font-size:14px;color:var(--text-primary);">${esc(q.name)}</span>${ba}`;qEl.appendChild(r);});}
 function beginRound(){advanceToQuestioner(0);}
 function advanceToQuestioner(qO){if(qO>=currentQs.length){showPassForAnswerer();return;}const q=currentQs[qO];q.isBot?showBotTurn(qO):showPassForQuestioner(qO,qO===0);}
 function showPassForQuestioner(qO,isFirst){clearInterval(hintTimerInterval);showScreen('s-pass');const n=currentQs[qO].name;document.getElementById('pass-next').textContent=isFirst?n+' さん':'次は '+n+' さん';document.getElementById('pass-desc').textContent=isFirst?'スマホを受け取って、お題を確認してください。':'スマホを渡してください。';document.getElementById('pass-btn').textContent=isFirst?'お題を見る':'漢字を入力する';passNextFn=()=>showHintTurn(qO);}
-function showPassForAnswerer(){clearInterval(hintTimerInterval);showScreen('s-pass');const an=humanPlayers[answererIndex()];document.getElementById('pass-next').textContent=an+' さん';document.getElementById('pass-desc').textContent='スマホを受け取って、みんなの漢字を見てください。';document.getElementById('pass-btn').textContent='答えを見る';passNextFn=()=>showAnswerPhase();}
+function showPassForAnswerer(){clearInterval(hintTimerInterval);showScreen('s-pass');const an=humanPlayers[answererIndex()];document.getElementById('pass-next').textContent=an+' さん';document.getElementById('pass-desc').textContent='スマホを受け取って、みんなの漢字を見てください。';document.getElementById('pass-btn').textContent='みんなの漢字を見る';passNextFn=()=>showAnswerPhase();}
 function continuePass(){if(passNextFn)passNextFn();}
 function showBotTurn(qO){showScreen('s-bot-turn');const q=currentQs[qO];document.getElementById('bt-badge').innerHTML=`<span class="badge badge-info">出題者 ${qO+1}/${currentQs.length}</span>`;document.getElementById('bt-name').textContent=q.name+' が考えています…';document.getElementById('bt-status').textContent='お題から連想中…';document.getElementById('bt-thinking').style.display='flex';document.getElementById('bt-result-area').style.display='none';document.getElementById('bt-next-btn').style.display='none';setTimeout(()=>{const r=botPickKanji(currentEntry,hints.map(h=>h.kanji));document.getElementById('bt-thinking').style.display='none';document.getElementById('bt-result-area').style.display='block';document.getElementById('bt-kanji').textContent=r.kanji;document.getElementById('bt-reason').textContent=r.reason;document.getElementById('bt-status').textContent=q.name+' の漢字が決まりました！';document.getElementById('bt-name').textContent=q.name+' のヒント';const btn=document.getElementById('bt-next-btn');btn.style.display='block';btn.onclick=()=>{hints.push({player:q.name,kanji:r.kanji,reason:r.reason,isBot:true});advanceToQuestioner(qO+1);};},1200+Math.random()*800);}
-function renderForbidden(){const f=getForbiddenChars(currentEntry);document.getElementById('ht-forbidden').innerHTML=f.length>0?'<span style="font-size:11px;color:var(--text-muted);margin-right:4px;">使用禁止：</span>'+f.map(c=>`<span class="badge badge-danger">${c}</span>`).join(''):'';}
+function renderForbidden(){const f=getForbiddenChars(currentEntry);document.getElementById('ht-forbidden').innerHTML=f.length>0?'<span style="font-size:13px;color:var(--text-muted);margin-right:4px;">使用禁止：</span>'+f.map(c=>`<span class="badge badge-danger">${c}</span>`).join(''):'';}
 function showHintTurn(qO){showScreen('s-hint-turn');currentHintIdx=qO;const q=currentQs[qO];document.getElementById('ht-badge').innerHTML=`<span class="badge badge-info">出題者 ${qO+1}/${currentQs.length}</span>`;document.getElementById('ht-name').textContent=q.name+' さんのターン';document.getElementById('ht-topic-display').innerHTML=topicDisplayHTML(currentEntry,'28px');document.getElementById('ht-genre-badge').textContent=currentEntry.genre;document.getElementById('ht-progress').textContent=`残り ${currentQs.length-qO} 人が漢字を入力します`;document.getElementById('kanji-error').textContent='';const inp=document.getElementById('kanji-input');inp.value='';inp.className='kanji-input-field';renderForbidden();document.getElementById('ht-reload-wrap').style.display=qO===0?'block':'none';startHintTimer(qO);inp.focus();}
-function startHintTimer(qO){clearInterval(hintTimerInterval);hintTimerLeft=hintTimerMax;updateHintTimerDisplay();hintTimerInterval=setInterval(()=>{hintTimerLeft--;updateHintTimerDisplay();if(hintTimerLeft<=0){clearInterval(hintTimerInterval);hints.push({player:currentQs[qO].name,kanji:'？',isBot:false});advanceToQuestioner(qO+1);}},1000);}
+// On timeout, a valid kanji left in the box counts as the answer
+function typedKanji(){const v=document.getElementById('kanji-input').value.trim();return[...v].length===1&&isKanji(v)&&!getForbiddenChars(currentEntry).includes(v)?v:'';}
+function startHintTimer(qO){clearInterval(hintTimerInterval);hintTimerLeft=hintTimerMax;updateHintTimerDisplay();hintTimerInterval=setInterval(()=>{hintTimerLeft--;updateHintTimerDisplay();if(hintTimerLeft<=0){clearInterval(hintTimerInterval);hints.push({player:currentQs[qO].name,kanji:typedKanji()||'？',isBot:false});advanceToQuestioner(qO+1);}},1000);}
 function updateHintTimerDisplay(){const p=(hintTimerLeft/hintTimerMax)*100;document.getElementById('ht-timer-num').textContent=hintTimerLeft+'秒';const b=document.getElementById('ht-bar');b.style.width=p+'%';b.className='timer-bar'+(p<30?' danger':p<60?' warning':'');}
 function reloadTopic(){currentEntry=pickEntry();hints=[];document.getElementById('ht-topic-display').innerHTML=topicDisplayHTML(currentEntry,'28px');document.getElementById('ht-genre-badge').textContent=currentEntry.genre;renderForbidden();document.getElementById('kanji-input').value='';document.getElementById('kanji-input').className='kanji-input-field';document.getElementById('kanji-error').textContent='';startHintTimer(0);}
 function submitKanji(){const v=document.getElementById('kanji-input').value.trim(),e=document.getElementById('kanji-error'),i=document.getElementById('kanji-input');if(!v){e.textContent='漢字を入力してください';return;}if(!isKanji(v)){i.className='kanji-input-field err';e.textContent='漢字1文字のみ入力できます';i.value='';return;}const f=getForbiddenChars(currentEntry);if(f.includes(v)){i.className='kanji-input-field err';e.textContent=`「${v}」は使用禁止の漢字です。`;i.value='';return;}clearInterval(hintTimerInterval);i.className='kanji-input-field';e.textContent='';hints.push({player:currentQs[currentHintIdx].name,kanji:v,isBot:false});advanceToQuestioner(currentHintIdx+1);}
-function showAnswerPhase(){showScreen('s-answer');document.getElementById('ans-answerer-label').textContent=`回答者：${humanPlayers[answererIndex()]} さん`;document.getElementById('ans-genre-badge').textContent=currentEntry.genre;renderKanjiGrid('kanji-grid-display');timerLeft=timerMax;updateTimerDisplay();clearInterval(timerInterval);timerInterval=setInterval(()=>{timerLeft--;updateTimerDisplay();if(timerLeft<=0){clearInterval(timerInterval);showScreen('s-timeup');}},1000);}
+function showAnswerPhase(){showScreen('s-answer');document.getElementById('ans-answerer-label').textContent=`回答者：${humanPlayers[answererIndex()]} さん`;document.getElementById('ans-genre-badge').textContent=currentEntry.genre;renderKanjiGrid('kanji-grid-display',false,true);timerLeft=timerMax;updateTimerDisplay();clearInterval(timerInterval);clearTimeout(flipWait);
+  // カードが全部めくれてから、時間を数え始める
+  flipWait=setTimeout(()=>{timerInterval=setInterval(()=>{timerLeft--;updateTimerDisplay();if(timerLeft<=0){clearInterval(timerInterval);showScreen('s-timeup');}},1000);},calmMotion()?0:650+hints.length*350);}
 function finishTimeup(){judgeResult(false);}
 function updateTimerDisplay(){const p=(timerLeft/timerMax)*100;document.getElementById('ans-timer').textContent=timerLeft+'秒';const b=document.getElementById('ans-bar');b.style.width=p+'%';b.className='timer-bar'+(p<30?' danger':p<60?' warning':'');}
-function renderKanjiGrid(id,showReason=false){const el=document.getElementById(id);el.innerHTML='';hints.forEach(h=>{const c=document.createElement('div');c.className='kanji-card'+(h.isBot?' bot-card':'');c.innerHTML=`<div class="k-char">${h.kanji}</div><div class="k-name">${h.isBot?botIconSVG(14)+' ':''}${h.player}</div>${showReason&&h.isBot&&h.reason?`<div class="k-reason">${h.reason}</div>`:''}`; el.appendChild(c);});}
+function renderKanjiGrid(id,showReason=false,flip=false){const el=document.getElementById(id);el.innerHTML='';hints.forEach((h,i)=>{const c=document.createElement('div');c.className='kanji-card'+(h.isBot?' bot-card':'');c.innerHTML=`<div class="k-char">${h.kanji}</div><div class="k-name">${h.isBot?botIconSVG(14)+' ':''}${esc(h.player)}</div>${showReason&&h.isBot&&h.reason?`<div class="k-reason">${h.reason}</div>`:''}`;
+  if(!flip){el.appendChild(c);return;}
+  c.style.marginBottom='0';
+  const w=document.createElement('div');w.className='flip';w.style.setProperty('--i',i);
+  w.innerHTML='<div class="flip-in"><div class="flip-back" aria-hidden="true"><span>漢</span></div></div>';
+  w.firstChild.appendChild(c);el.appendChild(w);});}
+function replay(el,cls,on=true){el.classList.remove(cls);if(on){void el.offsetWidth;el.classList.add(cls);}}
+function clearPaper(){clearTimeout(paperWait);document.getElementById('kamifubuki').innerHTML='';}
+function throwPaper(){
+  clearPaper();if(calmMotion())return;
+  const box=document.getElementById('kamifubuki'),colors=['#A82712','#D9A441','#FFFDF7','#6F8F5A','#5B86A8'];
+  for(let i=0;i<34;i++){
+    const p=document.createElement('i');
+    p.style.cssText=`left:${Math.random()*100}%;background:${colors[i%colors.length]};animation-duration:${1.9+Math.random()*1.4}s;animation-delay:${.6+Math.random()*.5}s;--dx:${Math.random()*120-60}px;--spin:${500+Math.random()*700}deg`;
+    box.appendChild(p);
+  }
+  paperWait=setTimeout(clearPaper,4600);
+}
 function playResultEffect(correct){const showId=correct?'effect-correct':'effect-incorrect',hideId=correct?'effect-incorrect':'effect-correct';document.getElementById(hideId).classList.remove('show');const showEl=document.getElementById(showId);showEl.classList.remove('show');void showEl.offsetWidth;showEl.classList.add('show');}
-function judgeResult(correct){clearInterval(timerInterval);showScreen('s-result');const titleEl=document.getElementById('result-title');titleEl.textContent=correct?'正解':'不正解';titleEl.style.color=correct?'#D6241B':'#0F1EB0';playResultEffect(correct);if(correct){correctCount++;streakCount++;}else{streakCount=0;}document.getElementById('result-correct-count').textContent=correctCount;document.getElementById('result-streak-count').textContent=streakCount;document.getElementById('result-topic-display').innerHTML=topicDisplayHTML(currentEntry,'32px');document.getElementById('result-answerer-label').textContent=`回答者：${humanPlayers[answererIndex()]} さん`;renderKanjiGrid('result-kanji-grid',true);}
-function shufflePlayers(){for(let i=humanPlayers.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[humanPlayers[i],humanPlayers[j]]=[humanPlayers[j],humanPlayers[i]];}roundIndex=0;const el=document.getElementById('shuffle-result');el.style.display='block';el.textContent='順番：'+humanPlayers.join(' → ');}
-function nextRound(){roundIndex++;newRound();}
+function judgeResult(correct){clearInterval(timerInterval);clearTimeout(flipWait);showScreen('s-result');
+  records.push({answerer:humanPlayers[answererIndex()],topic:currentEntry.w,kanji:hints.map(h=>h.kanji).join(''),correct});
+  replay(document.getElementById('result-topic-card'),'topic-turn');
+  replay(document.getElementById('result-seal'),'show',correct);
+  if(correct)throwPaper();
+  document.getElementById('shuffle-result').style.display='none';
+  document.getElementById('btn-shuffle').style.display=endMode==='lap'?'none':'block'; // 1回ずつのときは、途中で順番を変えない
+  document.getElementById('btn-next-round').textContent=isLastRound()?'最終結果を見る':'次のラウンド';const titleEl=document.getElementById('result-title');titleEl.textContent=correct?'正解':'不正解';titleEl.style.color=correct?'#D6241B':'#0F1EB0';playResultEffect(correct);if(correct){correctCount++;streakCount++;}else{streakCount=0;}document.getElementById('result-correct-count').textContent=correctCount;document.getElementById('result-streak-count').textContent=streakCount;document.getElementById('result-topic-display').innerHTML=topicDisplayHTML(currentEntry,'32px');document.getElementById('result-answerer-label').textContent=`回答者：${humanPlayers[answererIndex()]} さん`;renderKanjiGrid('result-kanji-grid',true);}
+function shufflePlayers(){for(let i=humanPlayers.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[humanPlayers[i],humanPlayers[j]]=[humanPlayers[j],humanPlayers[i]];}roundIndex=-1;const el=document.getElementById('shuffle-result');el.style.display='block';el.textContent='順番：'+humanPlayers.join(' → ');}
+function nextRound(){if(isLastRound()){showFinal();return;}roundIndex++;roundNo++;newRound();}
+function showFinal(){
+  showScreen('s-final');
+  const total=records.length,perfect=correctCount===total;
+  document.getElementById('final-correct').textContent=correctCount;
+  document.getElementById('final-total').textContent=`問正解（全${total}問）`;
+  document.getElementById('final-message').textContent=perfect?'全部伝わりました。息ぴったりです！':correctCount===0?'今回は伝わりませんでした。もう一度挑戦しましょう。':`${correctCount}つのお題が、漢字だけで伝わりました。`;
+  document.getElementById('final-list').innerHTML=records.map(r=>`<div class="final-row"><div class="final-mark" role="img" aria-label="${r.correct?'正解':'不正解'}" style="color:${r.correct?'#D6241B':'#0F1EB0'}">${r.correct?'○':'×'}</div><div><div class="final-topic">${r.topic}</div><div class="final-name">回答者：${esc(r.answerer)} さん</div></div><div class="final-kanji">${r.kanji}</div></div>`).join('');
+  replay(document.getElementById('final-seal'),'show',perfect);
+  if(perfect)throwPaper();
+}
+// 指でのスクロール。iPhoneアプリの中でブラウザ標準のスクロールが効かないことがあるので、自前で動かす
+(()=>{
+  const app=document.getElementById('app');
+  let on=false,drag=false,x=0,y=0,time=0,speed=0,glide=0;
+  app.addEventListener('touchstart',e=>{
+    cancelAnimationFrame(glide);
+    on=e.touches.length===1&&e.target.type!=='range';drag=false;speed=0;
+    x=e.touches[0].clientX;y=e.touches[0].clientY;time=e.timeStamp;
+  },{passive:true});
+  app.addEventListener('touchmove',e=>{
+    if(!on||e.touches.length!==1)return;
+    const t=e.touches[0],dy=y-t.clientY;
+    if(!drag){if(Math.abs(dy)<6||Math.abs(dy)<Math.abs(x-t.clientX))return;drag=true;}
+    if(e.cancelable)e.preventDefault();
+    app.scrollTop+=dy;
+    speed=dy/Math.max(1,e.timeStamp-time);y=t.clientY;time=e.timeStamp;
+  },{passive:false});
+  app.addEventListener('touchend',e=>{
+    if(!on||!drag)return;
+    if(e.cancelable)e.preventDefault(); // なぞったあとにボタンが押されるのを防ぐ
+    on=false;
+    if(e.timeStamp-time>80)return;
+    let last=performance.now(),pos=app.scrollTop;
+    const step=now=>{const dt=now-last;last=now;pos+=speed*dt;speed*=Math.pow(.996,dt);app.scrollTop=pos;if(Math.abs(speed)>.02)glide=requestAnimationFrame(step);};
+    glide=requestAnimationFrame(step);
+  },{passive:false});
+  app.addEventListener('touchcancel',()=>{on=false;});
+})();
 initPlayers();showScreen('s-title');
 </script>
 </body>
