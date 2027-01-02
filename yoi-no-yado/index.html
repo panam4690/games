@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>宵の宿</title>
+<meta name="claude:search" content="スマホを横に持って遊ぶ、1人用の3D探索ホラーゲーム。暗い旅館で鍵を探し、女将から隠れながら玄関を目指す。左の指で移動、右の指で見回し、絵のボタンで調べる。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0d11;color:#e9ddc2;font:17px/1.6 "Hiragino Mincho ProN","Yu Mincho",serif}
+body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
+.cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#0a0d11}
+.cover[hidden]{display:none}
+h1{margin:0;font-size:44px;line-height:1.1;font-weight:600;letter-spacing:.16em;text-indent:.16em}
+p{margin:0}
+#bar{width:min(260px,70vw);height:4px;background:#2a2320}#fill{height:100%;width:0;background:#ffb562}
+#turn svg{width:120px;height:120px}
+#ask input{width:200px;padding:10px 0;font:600 40px/1.2 inherit;letter-spacing:.3em;text-indent:.3em;text-align:center;color:#e9ddc2;background:#171b20;border:0;border-bottom:2px solid #ffb562;border-radius:0;outline-offset:4px}
+#ask button{min-width:200px;min-height:56px;font:inherit;font-size:20px;color:#e9ddc2;background:#7d2a1c;border:0;border-radius:4px}
+#ask .back{background:none;border:1px solid #6d6250}
+#room{position:absolute;inset:0;pointer-events:none;container-type:size}
+#room[hidden],#link[hidden]{display:none}
+#room div{position:absolute;left:115.6vh;left:115.6cqh;top:42.5vh;top:42.5cqh;width:64vh;width:64cqh;pointer-events:auto}
+#room button,#link{box-sizing:border-box;width:100%;min-height:48px;font:inherit;font-size:18px;color:#e9ddc2;background:#7d2a1c;border:0;border-radius:4px}
+#link{margin-top:6px;background:#171b20;padding:0 10px;font-size:16px;-webkit-user-select:text;user-select:text}
+</style></head><body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div class="cover" id="wait"><h1>宵の宿</h1><div id="bar"><div id="fill"></div></div><p id="words" role="status">読み込み中</p></div>
+<div class="cover" id="turn" hidden><svg viewBox="0 0 120 120" fill="none" stroke="#ffb562" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="22" width="36" height="66" rx="7" stroke="#e9ddc2" opacity=".5"/><rect x="42" y="66" width="66" height="36" rx="7"/><path d="M64 26c18 0 30 10 32 26M88 44l8 9 8-10"/></svg><p>横にしてください</p></div>
+<form class="cover" id="ask" hidden><label for="number" id="asked">PCの画面の番号</label><input id="number" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required><button>入る</button><button type="button" class="back" id="back" hidden>戻る</button></form>
+<div id="room" hidden><div><button id="share">リンクを送る</button><input id="link" aria-label="部屋のリンク" readonly hidden></div></div>
+<script>
+// PC の部屋から渡すときだけ、PC 版がここに通信の番号を書き入れる。null なら1人用。
+const room = null;
+// この版の Unity は、新しいブラウザでこの2つを使うと最初のタッチで止まる。なければ、動く方のやり方になる。
+try { delete WebAssembly.promising; delete WebAssembly.Suspending; } catch {}
+// 大きいファイルは縮めて置いてある。読みながら元に戻す。
+{
+  const plain = window.fetch.bind(window);
+  window.fetch = async (url, options) => {
+    const name = String(url && url.url || url);
+    if (!/Web\.(data|wasm)$/.test(name)) return plain(url, options);
+    const r = await plain(name + '.bin');
+    if (!r.ok) return r;
+    return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { headers: { 'Content-Type': name.endsWith('wasm') ? 'application/wasm' : 'application/octet-stream' } });
+  };
+}
+</script>
+<script src="Build/Web.loader.js"></script>
+<script>
+{
+  const el = id => document.getElementById(id), canvas = el('unity-canvas'), wait = el('wait'), turn = el('turn'), words = el('words');
+  let game = null, away = null;
+  const fail = why => { wait.hidden = false; words.textContent = '動かせませんでした。ページを開き直してください。(' + String(why).slice(0, 160) + ')'; };
+  const pass = () => {
+    let ticket = null; try { ticket = localStorage.getItem("ticket"); } catch {}
+    if (!ticket) { ticket = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem("ticket", ticket); } catch {} }
+    return ticket;
+  };
+  // ゲームから頼まれること: 合言葉の入力、リンクを送るボタン、画面を消さない
+  let roomCode = "", lit = false, lock = null;
+  const light = async () => { try { if (lit && !document.hidden) lock = await navigator.wakeLock.request("screen"); else if (lock) { await lock.release(); lock = null; } } catch {} };
+  document.addEventListener("visibilitychange", light);
+  addEventListener("pointerup", () => { if (lit && (!lock || lock.released)) light(); });
+  window.nightinn = {
+    ask() {
+      const ask = el("ask"), box = el("number"); el("asked").textContent = "合言葉"; el("back").hidden = false;
+      box.removeAttribute("inputmode"); box.maxLength = 12; box.pattern = "[A-Za-z0-9]{6,12}"; box.setAttribute("autocapitalize", "characters"); box.setAttribute("autocorrect", "off"); box.value = ""; ask.hidden = false;
+      el("back").onclick = () => { ask.hidden = true; box.blur(); };
+      ask.onsubmit = e => { e.preventDefault(); ask.hidden = true; box.blur(); game.SendMessage("Game", "AskedCode", box.value); };
+    },
+    room(now) { roomCode = now; el("room").hidden = !now; el("link").hidden = true; el("share").textContent = "リンクを送る"; },
+    awake(on) { lit = on; light(); }
+  };
+  el("share").onclick = async () => {
+    const url = location.origin + location.pathname + "#" + roomCode;
+    try { if (navigator.share) { await navigator.share({ title: "宵の宿", url }); return; } } catch (e) { if (e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); el("share").textContent = "コピーしました"; setTimeout(() => { el("share").textContent = "リンクを送る"; }, 2000); return; } catch {}
+    const link = el("link"); link.value = url; link.hidden = false; link.focus(); link.select();
+  };
+  // 部屋に入るための番号と、切れて戻ったときに同じ人だと分かる札
+  const code = location.hash.slice(1).toUpperCase(), invited = !room && /^[A-Z0-9]{6,12}$/.test(code);
+  const entry = async () => {
+    if (!room) return ["-ticket", pass(), ...(invited ? ["-code", code] : [])];
+    let key = location.hash.slice(1);
+    if (!/^[0-9]{4}$/.test(key)) key = await new Promise(done => {
+      const ask = el('ask'); ask.hidden = false;
+      ask.onsubmit = e => { e.preventDefault(); ask.hidden = true; el('number').blur(); done(el('number').value); };
+    });
+    return ['-join', (window.testConfig || {}).host || location.hostname, '-key', key, '-port', String(room.port), '-ticket', pass()];
+  };
+  addEventListener('hashchange', () => { if (room || /^#[A-Za-z0-9]{6,12}$/.test(location.hash)) location.reload(); });
+  for (const type of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(type, e => e.preventDefault(), { passive: false });
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  // 縦向きのときと、ページが隠れたときは止める
+  const look = () => {
+    const tall = innerHeight > innerWidth; turn.hidden = !tall;
+    const now = tall || document.hidden;
+    if (!game || now === away) return;
+    away = now; game.SendMessage('Game', now ? 'PageHidden' : 'PageShown');
+  };
+  addEventListener('resize', look); document.addEventListener('visibilitychange', look); look();
+  // 絵の大きさが画面と合わなくなったら、高さを少しだけ変えて測り直させる
+  let wrong = 0;
+  const fit = () => {
+    wrong = Math.abs(canvas.width - canvas.clientWidth * ratio) > 2 ? wrong + 1 : 0;
+    if (wrong > 1) { wrong = 0; canvas.style.height = canvas.style.height ? '' : 'calc(100% - 1px)'; }
+  };
+  const start = extra => createUnityInstance(canvas, {
+    dataUrl: 'Build/Web.data', frameworkUrl: 'Build/Web.framework.js', codeUrl: 'Build/Web.wasm',
+    companyName: 'NightInn', productName: 'NightInn', productVersion: '0.1', devicePixelRatio: ratio,
+    showBanner: (message, type) => { if (type === 'error') fail(message); }, ...extra
+  }, part => { el('fill').style.width = part * 100 + '%'; words.textContent = '読み込み中 ' + Math.round(part * 100) + '%'; })
+    .then(g => { game = g; wait.hidden = true; canvas.focus(); setInterval(fit, 1000); look(); return g; }, fail);
+  entry().then(list => start({ arguments: list, ...(window.testConfig || {}) })).then(g => { window.testGame = g; });
+}
+</script>
+</body></html>
